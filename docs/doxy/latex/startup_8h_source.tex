@@ -1,0 +1,120 @@
+\doxysection{/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/startup.h}
+\hypertarget{startup_8h_source}{}\label{startup_8h_source}\mbox{\hyperlink{startup_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ STARTUP\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ STARTUP\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}Model/graph.h"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}Model/graph.h"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}Model/graph.cpp"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}Model/structs.h"{}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00040\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{startup_8h_ad6364815e824f74d61c8fed9d18a6578}{loadVertex}}(\mbox{\hyperlink{classEdge}{Graph<T>}}\ \&\mbox{\hyperlink{classEdge}{G}})\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{classEdge}{ifstream}}\ \mbox{\hyperlink{classEdge}{file}}(\textcolor{stringliteral}{"{}../docs/ex2/Locations.csv"{}});}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classEdge}{file}}.is\_open())\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cerr}}\ <<\ \textcolor{stringliteral}{"{}Error\ opening\ file:\ "{}}\ <<\ \textcolor{stringliteral}{"{}../docs/ex2/Locations.csv"{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00044\ \ \ \ \ \}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classEdge}{line}};}
+\DoxyCodeLine{00047\ \ \ \ \ \mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{file}},\ \mbox{\hyperlink{classEdge}{line}});\ \textcolor{comment}{//Skip\ header.}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ Process\ each\ line\ in\ the\ CSV\ file.}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{file}},\ \mbox{\hyperlink{classEdge}{line}}))\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{stringstream}}\ \mbox{\hyperlink{classEdge}{linestream}}(\mbox{\hyperlink{classEdge}{line}});}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ location,\ code;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{id}},\ parking;}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Read\ values\ from\ the\ CSV\ line.}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{linestream}},\ location,\ \textcolor{charliteral}{','});}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{linestream}}\ >>\ \mbox{\hyperlink{classEdge}{id}};}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{linestream}}.ignore(1,\ \textcolor{charliteral}{','});\ \ \textcolor{comment}{//\ Skip\ comma}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{linestream}},\ code,\ \textcolor{charliteral}{','});}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{linestream}}\ >>\ parking;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{G}}.addVertex(\textcolor{keywordtype}{id});}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Find\ the\ vertex\ to\ set\ its\ attributes}}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{Vertex<T>}}\ *\mbox{\hyperlink{classEdge}{v}}\ =\ \mbox{\hyperlink{classEdge}{G}}.findVertex(\textcolor{keywordtype}{id});}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{v}})\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{v}}-\/>setCode(code);}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{v}}-\/>setLocation(location);}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{v}}-\/>setParking(parking);}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00071\ \ \ \ \ \}}
+\DoxyCodeLine{00072\ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00088\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00089\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{startup_8h_a5644e256f51b7dbbde34129603ad906b}{loadEdges}}(\mbox{\hyperlink{classEdge}{Graph<T>}}\ \&\mbox{\hyperlink{classEdge}{G}})\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \mbox{\hyperlink{classEdge}{ifstream}}\ \mbox{\hyperlink{classEdge}{file}}(\textcolor{stringliteral}{"{}../docs/ex2/Distances.csv"{}});}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classEdge}{file}}.is\_open())\ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cerr}}\ <<\ \textcolor{stringliteral}{"{}Error\ opening\ file:\ "{}}\ <<\ \textcolor{stringliteral}{"{}../docs/ex2/Distances.csv"{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00093\ \ \ \ \ \}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classEdge}{line}};}
+\DoxyCodeLine{00096\ \ \ \ \ \mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{file}},\ \mbox{\hyperlink{classEdge}{line}});\ \ \textcolor{comment}{//\ Skip\ header}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//\ Process\ each\ line\ in\ the\ CSV\ file}}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{file}},\ \mbox{\hyperlink{classEdge}{line}}))\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{stringstream}}\ \mbox{\hyperlink{classEdge}{linestream}}(\mbox{\hyperlink{classEdge}{line}});}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classEdge}{loc1}},\ \mbox{\hyperlink{classEdge}{loc2}};}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classEdge}{drivingStr}},\ \mbox{\hyperlink{classEdge}{walkingStr}};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Read\ values\ from\ the\ CSV\ line.}}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{linestream}},\ \mbox{\hyperlink{classEdge}{loc1}},\ \textcolor{charliteral}{','});}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{linestream}},\ \mbox{\hyperlink{classEdge}{loc2}},\ \textcolor{charliteral}{','});}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{linestream}},\ \mbox{\hyperlink{classEdge}{drivingStr}},\ \textcolor{charliteral}{','});}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{getline}}(\mbox{\hyperlink{classEdge}{linestream}},\ \mbox{\hyperlink{classEdge}{walkingStr}},\ \textcolor{charliteral}{','});}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Replace\ X\ with\ 0.}}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{drivingStr}}\ ==\ \textcolor{stringliteral}{"{}X"{}})\ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{drivingStr}}\ =\ \textcolor{stringliteral}{"{}0"{}};}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{walkingStr}}\ ==\ \textcolor{stringliteral}{"{}X"{}})\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{walkingStr}}\ =\ \textcolor{stringliteral}{"{}0"{}};}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Convert\ to\ integers.}}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ driving\ =\ \mbox{\hyperlink{classEdge}{stoi}}(\mbox{\hyperlink{classEdge}{drivingStr}});}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ walking\ =\ \mbox{\hyperlink{classEdge}{stoi}}(\mbox{\hyperlink{classEdge}{walkingStr}});}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{l1}}\ =\ \mbox{\hyperlink{startup_8h_a0ab142b8a59c0e283c2b19c27e2de673}{findId}}(\&\mbox{\hyperlink{classEdge}{G}},\ \mbox{\hyperlink{classEdge}{loc1}});}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{l2}}\ =\ \mbox{\hyperlink{startup_8h_a0ab142b8a59c0e283c2b19c27e2de673}{findId}}(\&\mbox{\hyperlink{classEdge}{G}},\ \mbox{\hyperlink{classEdge}{loc2}});}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Add\ the\ bidirectional\ edges\ to\ the\ graph}}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{G}}.addEdge(\mbox{\hyperlink{classEdge}{l1}},\ \mbox{\hyperlink{classEdge}{l2}},\ driving,\ walking);}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{G}}.addEdge(\mbox{\hyperlink{classEdge}{l2}},\ \mbox{\hyperlink{classEdge}{l1}},\ driving,\ walking);}
+\DoxyCodeLine{00129\ \ \ \ \ \}}
+\DoxyCodeLine{00130\ \}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00142\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00143\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{startup_8h_a345d808e07445f2faaaaed1ef4df3c7d}{loadGraph}}(\mbox{\hyperlink{classEdge}{Graph<T>}}\ *\mbox{\hyperlink{classEdge}{G}})\ \{}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{G}}\ ==\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cerr}}\ <<\ \textcolor{stringliteral}{"{}Graph\ pointer\ is\ null!"{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00146\ \ \ \ \ \}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \ \ \ \ \mbox{\hyperlink{startup_8h_ad6364815e824f74d61c8fed9d18a6578}{loadVertex}}(*\mbox{\hyperlink{classEdge}{G}});\ \ \textcolor{comment}{//\ Load\ locations}}
+\DoxyCodeLine{00149\ \ \ \ \ \mbox{\hyperlink{startup_8h_a5644e256f51b7dbbde34129603ad906b}{loadEdges}}(*\mbox{\hyperlink{classEdge}{G}});\ \ \ \textcolor{comment}{//\ Load\ distances}}
+\DoxyCodeLine{00150\ \}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00165\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00166\ \mbox{\hyperlink{classEdge}{T}}\ \mbox{\hyperlink{startup_8h_a0ab142b8a59c0e283c2b19c27e2de673}{findId}}(\mbox{\hyperlink{classEdge}{Graph<T>}}\ *\mbox{\hyperlink{classEdge}{G}},\ \textcolor{keywordtype}{string}\ code)\ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{classEdge}{v}}\ :\ \mbox{\hyperlink{classEdge}{G}}-\/>getVertexSet())\ \{}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{v}}-\/>getCode()\ ==\ code)\ \{}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classEdge}{v}}-\/>getInfo();}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00171\ \ \ \ \ \}}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00173\ \}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ STARTUP\_H}}
+
+\end{DoxyCode}

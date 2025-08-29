@@ -1,0 +1,58 @@
+\doxysection{structs.\+h}
+\hypertarget{structs_8h_source}{}\label{structs_8h_source}\index{/home/vasco/Vasco/facul/DA/da-\/proj1/Model/structs.h@{/home/vasco/Vasco/facul/DA/da-\/proj1/Model/structs.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ STRUCTS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ STRUCTS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00016\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structgpsInfo}{gpsInfo}}\ \{}
+\DoxyCodeLine{00017\ \ \ \ \ std::string\ mode;}
+\DoxyCodeLine{00018\ \ \ \ \ T\ source;}
+\DoxyCodeLine{00019\ \ \ \ \ T\ destination;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ restricted\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ maxWalkingTime;}
+\DoxyCodeLine{00022\ \ \ \ \ vector<T>\ ignoredVertex;}
+\DoxyCodeLine{00023\ \ \ \ \ vector<pair<T,T>>\ ignoredEdge;}
+\DoxyCodeLine{00024\ \ \ \ \ T\ include\ =\ 0;}
+\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00039\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structrouteInfo}{routeInfo}}\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ vector\ <T>\ walking;}
+\DoxyCodeLine{00041\ \ \ \ \ vector\ <T>\ driving;}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ walkingTime;}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{int}\ drivingTime;}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{int}\ totalTime;}
+\DoxyCodeLine{00045\ \ \ \ \ T\ parkingId;}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structrouteInfo_a7048e4f4da10f9a97bdb792d95bc21df}{operator=}}(\mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ \&\ temp);}
+\DoxyCodeLine{00055\ \};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00058\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structrouteInfo_a7048e4f4da10f9a97bdb792d95bc21df}{routeInfo<T>::operator=}}(\mbox{\hyperlink{structrouteInfo}{routeInfo}}\ \&temp)\ \{}
+\DoxyCodeLine{00059\ \ \ \ \ this-\/>walking\ =\ temp.walking;}
+\DoxyCodeLine{00060\ \ \ \ \ this-\/>driving\ =\ temp.driving;}
+\DoxyCodeLine{00061\ \ \ \ \ this-\/>walkingTime\ =\ temp.walkingTime;}
+\DoxyCodeLine{00062\ \ \ \ \ this-\/>drivingTime\ =\ temp.drivingTime;}
+\DoxyCodeLine{00063\ \ \ \ \ this-\/>totalTime\ =\ temp.totalTime;}
+\DoxyCodeLine{00064\ \ \ \ \ this-\/>parkingId\ =\ temp.parkingId;}
+\DoxyCodeLine{00065\ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00077\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00078\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structfinaldata}{finaldata}}\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ bestDrivingRoute;}
+\DoxyCodeLine{00080\ \ \ \ \ \mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ alternativeDrivingRoute;}
+\DoxyCodeLine{00081\ \ \ \ \ \mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ restrictedDrivingRoute;}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ ecoRoute,\ altEco1,\ altEco2;}
+\DoxyCodeLine{00083\ \};}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//STRUCTS\_H}}
+
+\end{DoxyCode}

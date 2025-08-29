@@ -1,0 +1,120 @@
+\doxysection{Mutable\+Priority\+Queue\texorpdfstring{$<$}{<} M \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classMutablePriorityQueue}{}\label{classMutablePriorityQueue}\index{MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}}
+
+
+A mutable priority queue implemented as a binary heap.  
+
+
+
+
+{\ttfamily \#include $<$Mutable\+Priority\+Queue.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classMutablePriorityQueue_a4d4d12a8c7d8f9fa88d3142e09f764f6}\label{classMutablePriorityQueue_a4d4d12a8c7d8f9fa88d3142e09f764f6} 
+{\bfseries Mutable\+Priority\+Queue} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. Initializes an empty heap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMutablePriorityQueue_a3cfb95724838a02bfae84c23156b1530}{insert}} (\mbox{\hyperlink{classEdge}{M}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{x}})
+\begin{DoxyCompactList}\small\item\em Inserts a new element into the priority queue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{M}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classMutablePriorityQueue_af47686310dc556773819d2ba0fdb1255}{extract\+Min}} ()
+\begin{DoxyCompactList}\small\item\em Extracts and removes the element with the minimum priority. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMutablePriorityQueue_a487b80554cf82afc8c1978f156dc1df3}{decrease\+Key}} (\mbox{\hyperlink{classEdge}{M}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{x}})
+\begin{DoxyCompactList}\small\item\em Decreases the priority of an element in the heap. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classMutablePriorityQueue_a502df7a510f7d9970f89a0b5900cf581}{empty}} ()
+\begin{DoxyCompactList}\small\item\em Checks if the priority queue is empty. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{M}}$>$\newline
+class Mutable\+Priority\+Queue$<$ M $>$}
+A mutable priority queue implemented as a binary heap. 
+
+This class provides a priority queue that supports the following operations\+:
+\begin{DoxyItemize}
+\item insert
+\item extract\+Min
+\item decrease\+Key The elements in the priority queue must implement the following\+:
+\item An accessible field {\ttfamily int queue\+Index}
+\item An operator\texorpdfstring{$<$}{<} that defines the priority comparison.
+\end{DoxyItemize}
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em M} & The type of the elements stored in the priority queue. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classMutablePriorityQueue_a487b80554cf82afc8c1978f156dc1df3}\label{classMutablePriorityQueue_a487b80554cf82afc8c1978f156dc1df3} 
+\index{MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}!decreaseKey@{decreaseKey}}
+\index{decreaseKey@{decreaseKey}!MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}}
+\doxysubsubsection{\texorpdfstring{decreaseKey()}{decreaseKey()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{M}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ \mbox{\hyperlink{classEdge}{M}} $>$\+::decrease\+Key (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{M}} \texorpdfstring{$\ast$}{*}}]{x }\end{DoxyParamCaption})}
+
+
+
+Decreases the priority of an element in the heap. 
+
+The priority of the element is decreased, and heapify\+Up is called to restore the heap property.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Pointer to the element whose priorit going to be decreased. Complexity O(log n) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classMutablePriorityQueue_a502df7a510f7d9970f89a0b5900cf581}\label{classMutablePriorityQueue_a502df7a510f7d9970f89a0b5900cf581} 
+\index{MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}!empty@{empty}}
+\index{empty@{empty}!MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{M}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ \mbox{\hyperlink{classEdge}{M}} $>$\+::empty (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Checks if the priority queue is empty. 
+
+\begin{DoxyReturn}{Returns}
+True if the queue is empty, otherwise false. Complexity O(1). 
+\end{DoxyReturn}
+\Hypertarget{classMutablePriorityQueue_af47686310dc556773819d2ba0fdb1255}\label{classMutablePriorityQueue_af47686310dc556773819d2ba0fdb1255} 
+\index{MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}!extractMin@{extractMin}}
+\index{extractMin@{extractMin}!MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}}
+\doxysubsubsection{\texorpdfstring{extractMin()}{extractMin()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{M}} $>$ \\
+\mbox{\hyperlink{classEdge}{M}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ \mbox{\hyperlink{classEdge}{M}} $>$\+::extract\+Min (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Extracts and removes the element with the minimum priority. 
+
+The element with the minimum priority is removed, and the last element is moved to the root. The heap property is restored by calling heapify\+Down.
+
+\begin{DoxyReturn}{Returns}
+The element with the minimum priority. Complexity O(log n) 
+\end{DoxyReturn}
+\Hypertarget{classMutablePriorityQueue_a3cfb95724838a02bfae84c23156b1530}\label{classMutablePriorityQueue_a3cfb95724838a02bfae84c23156b1530} 
+\index{MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}!insert@{insert}}
+\index{insert@{insert}!MutablePriorityQueue$<$ M $>$@{MutablePriorityQueue$<$ M $>$}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{M}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classMutablePriorityQueue}{Mutable\+Priority\+Queue}}$<$ \mbox{\hyperlink{classEdge}{M}} $>$\+::insert (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{M}} \texorpdfstring{$\ast$}{*}}]{x }\end{DoxyParamCaption})}
+
+
+
+Inserts a new element into the priority queue. 
+
+The element is inserted at the end of the heap, and then heapify\+Up is called to restore the heap property.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Pointer to the element to be inserted. Complexity O(log n) \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/\+Model/Mutable\+Priority\+Queue.\+h\end{DoxyCompactItemize}

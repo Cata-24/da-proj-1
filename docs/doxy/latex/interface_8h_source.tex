@@ -1,0 +1,235 @@
+\doxysection{interface.\+h}
+\hypertarget{interface_8h_source}{}\label{interface_8h_source}\index{/home/vasco/Vasco/facul/DA/da-\/proj1/View/interface.h@{/home/vasco/Vasco/facul/DA/da-\/proj1/View/interface.h}}
+\mbox{\hyperlink{interface_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}../Model/structs.h"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}../Model/vertex.h"{}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{interface_8h_a7bb7559bc5893fcd72d8a67fc08dc1bb}{getMode}}();}
+\DoxyCodeLine{00020\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00021\ \mbox{\hyperlink{classEdge}{T}}\ \mbox{\hyperlink{interface_8h_a9ecc4b25c21f4c35ac038f62bf943b57}{getStart}}();}
+\DoxyCodeLine{00022\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00023\ \mbox{\hyperlink{classEdge}{T}}\ \mbox{\hyperlink{interface_8h_a2c344f538259fcac864eaeb141b9f0a8}{getDestination}}();}
+\DoxyCodeLine{00024\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{interface_8h_a760a138b025d653ad8dca94eb7002cae}{isRestricted}}();}
+\DoxyCodeLine{00025\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{interface_8h_aad928063d9e1dbea2a8b8ceffded6b9c}{getWalkingTime}}();}
+\DoxyCodeLine{00026\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00027\ \mbox{\hyperlink{classEdge}{vector<T>}}\ \mbox{\hyperlink{interface_8h_ad4dcbdacb7ff86f2f99ae0141adaa1fe}{getIgnoredVertex}}();}
+\DoxyCodeLine{00028\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00029\ \mbox{\hyperlink{classEdge}{vector<pair<T,T>}}>\ \mbox{\hyperlink{interface_8h_a9db6dda49a5d5d2f7d18263ed3680d87}{getIgnoredEdge}}();}
+\DoxyCodeLine{00030\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00031\ \mbox{\hyperlink{classEdge}{T}}\ \mbox{\hyperlink{interface_8h_a1a85e87b5e6237be6922a4a134eb9e36}{includeVertex}}();}
+\DoxyCodeLine{00032\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00033\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{vector<T>}}\ path,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{time}});}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00040\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{interface_8h_aa3dff9f72e67244b6bfbd077721ba6af}{showIntro}}()\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Welcome\ to\ your\ GPS\ system!"{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00042\ \}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00051\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{interface_8h_a68b078f8c6e8fe2b5872ca04dae38d31}{restart}}()\ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Do\ you\ want\ to\ restart\ the\ program\ (y/n)?\ "{}};}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classEdge}{response}};}
+\DoxyCodeLine{00054\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ \mbox{\hyperlink{classEdge}{response}};}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{response}}\ ==\ \textcolor{stringliteral}{"{}y"{}})\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00057\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{response}}\ ==\ \textcolor{stringliteral}{"{}n"{}})\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00059\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Invalid\ response.\ Please\ try\ again."{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{interface_8h_a68b078f8c6e8fe2b5872ca04dae38d31}{restart}}();}
+\DoxyCodeLine{00062\ \ \ \ \ \}}
+\DoxyCodeLine{00063\ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00071\ \mbox{\hyperlink{classEdge}{gpsInfo<T>}}\ \mbox{\hyperlink{interface_8h_a7cfbf47899c02872d41119063feb9169}{getGpsInfo}}()\ \{\ \textcolor{comment}{//\ função\ principal\ que\ recolhe\ as\ informações\ da\ interface\ para\ o\ algoritmo}}
+\DoxyCodeLine{00072\ \ \ \ \ \mbox{\hyperlink{classEdge}{gpsInfo<T>}}\ \mbox{\hyperlink{classEdge}{resultado}};}
+\DoxyCodeLine{00073\ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.mode\ =\ \mbox{\hyperlink{interface_8h_a7bb7559bc5893fcd72d8a67fc08dc1bb}{getMode}}();}
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.source\ =\ \mbox{\hyperlink{classEdge}{getStart<int>}}();}
+\DoxyCodeLine{00075\ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.destination\ =\ \mbox{\hyperlink{classEdge}{getDestination<int>}}();}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{resultado}}.mode\ !=\ \textcolor{stringliteral}{"{}a"{}}\ \&\&\ \mbox{\hyperlink{classEdge}{resultado}}.mode\ !=\ \textcolor{stringliteral}{"{}b"{}})\ \{}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.maxWalkingTime\ =\ \mbox{\hyperlink{interface_8h_aad928063d9e1dbea2a8b8ceffded6b9c}{getWalkingTime}}();}
+\DoxyCodeLine{00078\ \ \ \ \ \}}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.maxWalkingTime\ =\ 0;}
+\DoxyCodeLine{00081\ \ \ \ \ \}}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.restricted\ =\ \mbox{\hyperlink{interface_8h_a760a138b025d653ad8dca94eb7002cae}{isRestricted}}();}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{resultado}}.restricted)\ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.ignoredVertex\ =\ \mbox{\hyperlink{classEdge}{getIgnoredVertex<T>}}();}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.ignoredEdge\ =\ \mbox{\hyperlink{classEdge}{getIgnoredEdge<int>}}();}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{resultado}}.mode\ !=\ \textcolor{stringliteral}{"{}c"{}})\ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.include\ =\ \mbox{\hyperlink{classEdge}{includeVertex<int>}}();}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.include\ =\ 0;}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.ignoredVertex\ =\ \{\};}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.ignoredEdge\ =\ \{\};}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{resultado}}.include\ =\ 0;}
+\DoxyCodeLine{00097\ \ \ \ \ \}}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classEdge}{resultado}};}
+\DoxyCodeLine{00099\ \}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00106\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{interface_8h_a7bb7559bc5893fcd72d8a67fc08dc1bb}{getMode}}()\ \{\ \textcolor{comment}{//\ recolhe\ o\ modo\ utilizado\ pelo\ utilizador\ (ref\ no\ getGpsInfo)}}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{string}\ mode;}
+\DoxyCodeLine{00108\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}a.\ Driving"{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00109\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}b.\ Walking"{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00110\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}c.\ Both"{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00111\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Please\ enter\ the\ mode\ of\ transportation\ (a/b/c):\ "{}};}
+\DoxyCodeLine{00112\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ mode;}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordflow}{if}\ (mode\ !=\ \textcolor{stringliteral}{"{}a"{}}\ \&\&\ mode\ !=\ \textcolor{stringliteral}{"{}b"{}}\ \&\&\ mode\ !=\ \textcolor{stringliteral}{"{}c"{}})\ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Invalid\ mode.\ Please\ try\ again."{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{interface_8h_a7bb7559bc5893fcd72d8a67fc08dc1bb}{getMode}}();}
+\DoxyCodeLine{00116\ \ \ \ \ \}}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordflow}{return}\ mode;}
+\DoxyCodeLine{00118\ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00126\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{interface_8h_a760a138b025d653ad8dca94eb7002cae}{isRestricted}}()\ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classEdge}{response}};}
+\DoxyCodeLine{00128\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Are\ there\ any\ restricted\ areas\ in\ your\ route\ (y/n)?\ "{}};}
+\DoxyCodeLine{00129\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ \mbox{\hyperlink{classEdge}{response}};}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{response}}\ ==\ \textcolor{stringliteral}{"{}y"{}})\ \{}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00132\ \ \ \ \ \}}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{response}}\ ==\ \textcolor{stringliteral}{"{}n"{}})\ \{}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00135\ \ \ \ \ \}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Invalid\ response.\ Please\ try\ again."{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{interface_8h_a760a138b025d653ad8dca94eb7002cae}{isRestricted}}();}
+\DoxyCodeLine{00139\ \ \ \ \ \}}
+\DoxyCodeLine{00140\ \}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00147\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00148\ \mbox{\hyperlink{classEdge}{T}}\ \mbox{\hyperlink{interface_8h_a9ecc4b25c21f4c35ac038f62bf943b57}{getStart}}()\ \{}
+\DoxyCodeLine{00149\ \ \ \ \ \mbox{\hyperlink{classEdge}{T}}\ \mbox{\hyperlink{classEdge}{start}};}
+\DoxyCodeLine{00150\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Please\ enter\ the\ starting\ point\ as\ an\ id:\ "{}};}
+\DoxyCodeLine{00151\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ \mbox{\hyperlink{classEdge}{start}};}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classEdge}{start}};}
+\DoxyCodeLine{00153\ \}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00160\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00161\ \mbox{\hyperlink{classEdge}{T}}\ \mbox{\hyperlink{interface_8h_a2c344f538259fcac864eaeb141b9f0a8}{getDestination}}()\ \{}
+\DoxyCodeLine{00162\ \ \ \ \ \mbox{\hyperlink{classEdge}{T}}\ dest;}
+\DoxyCodeLine{00163\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Please\ enter\ the\ destination\ point\ as\ an\ id:\ "{}};}
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ dest;}
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{keywordflow}{return}\ dest;}
+\DoxyCodeLine{00166\ \}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00173\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{interface_8h_aad928063d9e1dbea2a8b8ceffded6b9c}{getWalkingTime}}()\ \{}
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{time}};}
+\DoxyCodeLine{00175\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Please\ enter\ the\ maximum\ walking\ time:\ "{}};}
+\DoxyCodeLine{00176\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ \mbox{\hyperlink{classEdge}{time}};}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{typeid}(\mbox{\hyperlink{classEdge}{time}})\ !=\ \textcolor{keyword}{typeid}(\textcolor{keywordtype}{int}))\ \{}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Invalid\ time.\ Please\ try\ again."{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{interface_8h_aad928063d9e1dbea2a8b8ceffded6b9c}{getWalkingTime}}();}
+\DoxyCodeLine{00180\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{time}}\ <\ 0)\ \{}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Invalid\ time.\ Please\ try\ again."{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{interface_8h_aad928063d9e1dbea2a8b8ceffded6b9c}{getWalkingTime}}();}
+\DoxyCodeLine{00183\ \ \ \ \ \}}
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classEdge}{time}};}
+\DoxyCodeLine{00185\ \}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00192\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00193\ \mbox{\hyperlink{classEdge}{vector<T>}}\ \mbox{\hyperlink{interface_8h_ad4dcbdacb7ff86f2f99ae0141adaa1fe}{getIgnoredVertex}}()\ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \mbox{\hyperlink{classEdge}{vector<T>}}\ ignoredVertex;}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEdge}{vertex}};}
+\DoxyCodeLine{00196\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Please\ enter\ the\ id\ of\ the\ vertex\ you\ want\ to\ ignore\ (0\ to\ stop):\ "{}};}
+\DoxyCodeLine{00197\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ \mbox{\hyperlink{classEdge}{vertex}};}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{classEdge}{vertex}}\ !=\ 0)\ \{}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ ignoredVertex.push\_back(\mbox{\hyperlink{classEdge}{vertex}});}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Please\ enter\ the\ id\ of\ the\ vertex\ you\ want\ to\ ignore\ (0\ to\ stop):\ "{}};}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ \mbox{\hyperlink{classEdge}{vertex}};}
+\DoxyCodeLine{00202\ \ \ \ \ \}}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordflow}{return}\ ignoredVertex;}
+\DoxyCodeLine{00204\ \}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00211\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00212\ \mbox{\hyperlink{classEdge}{vector<pair<T,T>}}>\ \mbox{\hyperlink{interface_8h_a9db6dda49a5d5d2f7d18263ed3680d87}{getIgnoredEdge}}()\ \{}
+\DoxyCodeLine{00213\ \ \ \ \ \mbox{\hyperlink{classEdge}{vector<pair<T,T>}}>\ ignoredEdge;}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordtype}{int}\ source,\ dest;}
+\DoxyCodeLine{00215\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Please\ enter\ the\ id\ of\ the\ source\ vertex\ and\ the\ destination\ vertex\ of\ the\ edge\ you\ want\ to\ ignore\ (0\ 0\ to\ stop):\ "{}};}
+\DoxyCodeLine{00216\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ source\ >>\ dest;}
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{keywordflow}{while}\ (source\ !=\ 0\ |\ dest\ !=\ 0)\ \{}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (source\ >\ 0\ \&\&\ dest\ >\ 0)\ \{}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ ignoredEdge.push\_back(\mbox{\hyperlink{classEdge}{make\_pair}}(source,\ dest));}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Invalid\ input.\ Please\ try\ again."{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Please\ enter\ the\ id\ of\ the\ source\ vertex\ and\ the\ destination\ vertex\ of\ the\ edge\ you\ want\ to\ ignore\ (0\ 0\ to\ stop):\ "{}};}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ source\ >>\ dest;}
+\DoxyCodeLine{00225\ \ \ \ \ \}}
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keywordflow}{return}\ ignoredEdge;}
+\DoxyCodeLine{00227\ \}}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00234\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00235\ \mbox{\hyperlink{classEdge}{T}}\ \mbox{\hyperlink{interface_8h_a1a85e87b5e6237be6922a4a134eb9e36}{includeVertex}}()\ \{}
+\DoxyCodeLine{00236\ \ \ \ \ \mbox{\hyperlink{classEdge}{T}}\ include;}
+\DoxyCodeLine{00237\ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Vertex\ to\ be\ included\ in\ path\ (0\ if\ none):\ "{}};}
+\DoxyCodeLine{00238\ \ \ \ \ \mbox{\hyperlink{classEdge}{cin}}\ >>\ include;}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordflow}{if}\ (include\ <\ 0)\ \{}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Invalid\ input.\ Please\ try\ again."{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classEdge}{includeVertex<T>}}();}
+\DoxyCodeLine{00242\ \ \ \ \ \}}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordflow}{return}\ include;}
+\DoxyCodeLine{00244\ \}}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00252\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00253\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{interface_8h_a05d9254cf52148f8e3acf43681592f68}{print\_result}}(\mbox{\hyperlink{classEdge}{gpsInfo<T>}}\ info,\ \mbox{\hyperlink{classEdge}{finaldata<T>}}\ \mbox{\hyperlink{classEdge}{result}})\ \{}
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{keywordflow}{if}\ (info.mode\ ==\ \textcolor{stringliteral}{"{}a"{}})\ \{}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!info.restricted)\ \{}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Best\ driving\ route:\ "{}};}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.bestDrivingRoute.driving,\ \mbox{\hyperlink{classEdge}{result}}.bestDrivingRoute.drivingTime))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Alternative\ driving\ route:\ "{}};}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.alternativeDrivingRoute.driving,\ \mbox{\hyperlink{classEdge}{result}}.alternativeDrivingRoute.drivingTime);}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Restricted\ driving\ route:\ "{}};}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.restrictedDrivingRoute.driving,\ \mbox{\hyperlink{classEdge}{result}}.restrictedDrivingRoute.drivingTime);}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00265\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classEdge}{result}}.ecoRoute.driving.empty()\ ||\ \mbox{\hyperlink{classEdge}{result}}.ecoRoute.walking.empty())\ \{}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}Message:\ No\ eco-\/friendly\ route\ found."{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}AltDrivingRoute1:\ "{}};}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.altEco1.driving,\ \mbox{\hyperlink{classEdge}{result}}.altEco1.drivingTime);}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}ParkingSpot1:\ "{}}\ <<\ \mbox{\hyperlink{classEdge}{result}}.altEco1.parkingId\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}AltWalkingRoute1:\ "{}};}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.altEco1.walking,\ \mbox{\hyperlink{classEdge}{result}}.altEco1.walkingTime);}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}TotalTime1:\ "{}}\ <<\ \mbox{\hyperlink{classEdge}{result}}.altEco1.totalTime\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}AltDrivingRoute2:\ "{}};}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.altEco2.driving,\ \mbox{\hyperlink{classEdge}{result}}.altEco2.drivingTime);}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}ParkingSpot2:\ "{}}\ <<\ \mbox{\hyperlink{classEdge}{result}}.altEco2.parkingId\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}AltWalkingRoute2:\ "{}};}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.altEco2.walking,\ \mbox{\hyperlink{classEdge}{result}}.altEco2.walkingTime);}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}TotalTime2:\ "{}}\ <<\ \mbox{\hyperlink{classEdge}{result}}.altEco2.totalTime\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}DrivingRoute:\ "{}};}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.ecoRoute.driving,\ \mbox{\hyperlink{classEdge}{result}}.ecoRoute.drivingTime);}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}ParkingSpot:\ "{}}\ <<\ \mbox{\hyperlink{classEdge}{result}}.ecoRoute.parkingId\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}WalkingRoute:\ "{}};}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{result}}.ecoRoute.walking,\ \mbox{\hyperlink{classEdge}{result}}.ecoRoute.walkingTime);}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}TotalTime:\ "{}}\ <<\ \mbox{\hyperlink{classEdge}{result}}.ecoRoute.totalTime\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00288\ \ \ \ \ \}}
+\DoxyCodeLine{00289\ \}}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00299\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00300\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{interface_8h_acfa3fe78a5560070eb918e316622ab0f}{printResultRoute}}(\mbox{\hyperlink{classEdge}{vector<T>}}\ path,\ \textcolor{keywordtype}{int}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classEdge}{time}})\ \{}
+\DoxyCodeLine{00301\ \ \ \ \ \textcolor{keywordflow}{if}\ (path.empty())\ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}none"{}};}
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{classEdge}{node}}\ :\ path)\ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \mbox{\hyperlink{classEdge}{node}}\ <<\ \textcolor{stringliteral}{"{}\ "{}};}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classEdge}{cout}}\ <<\ \textcolor{stringliteral}{"{}("{}}\ <<\ \mbox{\hyperlink{classEdge}{time}}\ <<\ \textcolor{stringliteral}{"{})"{}}\ <<\ \mbox{\hyperlink{classEdge}{endl}};}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00308\ \ \ \ \ \}}
+\DoxyCodeLine{00309\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00310\ \}}
+
+\end{DoxyCode}

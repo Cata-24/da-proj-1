@@ -1,0 +1,57 @@
+\doxysection{gps\+Info\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structgpsInfo}{}\label{structgpsInfo}\index{gpsInfo$<$ T $>$@{gpsInfo$<$ T $>$}}
+
+
+Structure to store GPS and navigation-\/related information.  
+
+
+
+
+{\ttfamily \#include $<$structs.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structgpsInfo_a4042fd3ea1dd7881c7a8027d0e894317}\label{structgpsInfo_a4042fd3ea1dd7881c7a8027d0e894317} 
+std\+::string {\bfseries mode}
+\item 
+\Hypertarget{structgpsInfo_aac5447db3040ac7f77d878dcefd68df6}\label{structgpsInfo_aac5447db3040ac7f77d878dcefd68df6} 
+\mbox{\hyperlink{classEdge}{T}} {\bfseries source}
+\item 
+\Hypertarget{structgpsInfo_a63bf5709c7e4a59710a599a872d81446}\label{structgpsInfo_a63bf5709c7e4a59710a599a872d81446} 
+\mbox{\hyperlink{classEdge}{T}} {\bfseries destination}
+\item 
+\Hypertarget{structgpsInfo_a8fc434060f9335805ccf2fe0b2dac109}\label{structgpsInfo_a8fc434060f9335805ccf2fe0b2dac109} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries restricted} = \mbox{\hyperlink{classEdge}{false}}
+\item 
+\Hypertarget{structgpsInfo_a60e865b62534ded8b8fd5b16ea780d2b}\label{structgpsInfo_a60e865b62534ded8b8fd5b16ea780d2b} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries max\+Walking\+Time}
+\item 
+\Hypertarget{structgpsInfo_abae874c5ea1eb76c8885cdd907673502}\label{structgpsInfo_abae874c5ea1eb76c8885cdd907673502} 
+\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ {\bfseries ignored\+Vertex}
+\item 
+\Hypertarget{structgpsInfo_ad8b63e7387d4270d652872d0b50befa8}\label{structgpsInfo_ad8b63e7387d4270d652872d0b50befa8} 
+\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{pair}}$<$ \mbox{\hyperlink{classEdge}{T}}, \mbox{\hyperlink{classEdge}{T}} $>$ $>$ {\bfseries ignored\+Edge}
+\item 
+\Hypertarget{structgpsInfo_aacd6c11847b08590e0ece1e5a89d9db0}\label{structgpsInfo_aacd6c11847b08590e0ece1e5a89d9db0} 
+\mbox{\hyperlink{classEdge}{T}} {\bfseries include} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}}$>$\newline
+struct gps\+Info$<$ T $>$}
+Structure to store GPS and navigation-\/related information. 
+
+This structure holds data about the transportation mode, source and destination points, and configuration related to restrictions and walking times. It also maintains lists of ignored vertices and edges.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & Data type representing a source/destination point. \\
+\hline
+\end{DoxyTemplParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/\+Model/structs.\+h\end{DoxyCompactItemize}

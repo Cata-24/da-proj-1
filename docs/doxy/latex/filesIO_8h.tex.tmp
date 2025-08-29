@@ -1,0 +1,123 @@
+\doxysection{/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/\+View/files\+IO.h File Reference}
+\hypertarget{filesIO_8h}{}\label{filesIO_8h}\index{/home/vasco/Vasco/facul/DA/da-\/proj1/View/filesIO.h@{/home/vasco/Vasco/facul/DA/da-\/proj1/View/filesIO.h}}
+
+
+file used to receive data from \doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{input.\+txt} and then output on \doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{output.\+txt}  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}../\+Model/structs.\+h"{}}\newline
+Include dependency graph for files\+IO.\+h\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ }\\\mbox{\hyperlink{structgpsInfo}{gps\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \mbox{\hyperlink{filesIO_8h_a6859a80eb8329e533042c325c9808474}{read\+\_\+file}} (\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{string}} \&\mbox{\hyperlink{classEdge}{file\+\_\+name}})
+\begin{DoxyCompactList}\small\item\em Reads input data from a file and loads it into the \doxylink{structgpsInfo}{gps\+Info} structure. \end{DoxyCompactList}\item 
+{\footnotesize template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ }\\\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{filesIO_8h_a32478a89219f862ff72dc11cc32aabe2}{print\+Route}} (\mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \mbox{\hyperlink{classEdge}{route}}, \mbox{\hyperlink{classEdge}{ofstream}} \&\mbox{\hyperlink{classEdge}{out}}, \mbox{\hyperlink{classEdge}{string}} mode)
+\begin{DoxyCompactList}\small\item\em Prints a route\textquotesingle{}s information to an output stream. \end{DoxyCompactList}\item 
+{\footnotesize template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ }\\\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{filesIO_8h_a2c14f437683227ec8bdd24197b3f5b60}{output\+\_\+file}} (\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{structgpsInfo}{gps\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ info, \mbox{\hyperlink{classEdge}{string}} \mbox{\hyperlink{classEdge}{filename}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{structfinaldata}{finaldata}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \mbox{\hyperlink{classEdge}{res}})
+\begin{DoxyCompactList}\small\item\em Writes routing results to an output file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+file used to receive data from \doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{input.\+txt} and then output on \doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{output.\+txt} 
+
+\begin{DoxyVersion}{Version}
+\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{0.\+1} 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025-\/03-\/27
+\end{DoxyDate}
+\begin{DoxyCopyright}{Copyright}
+Copyright (c) 2025 
+\end{DoxyCopyright}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{filesIO_8h_a2c14f437683227ec8bdd24197b3f5b60}\label{filesIO_8h_a2c14f437683227ec8bdd24197b3f5b60} 
+\index{filesIO.h@{filesIO.h}!output\_file@{output\_file}}
+\index{output\_file@{output\_file}!filesIO.h@{filesIO.h}}
+\doxysubsubsection{\texorpdfstring{output\_file()}{output\_file()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} output\+\_\+file (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{structgpsInfo}{gps\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$}]{info,  }\item[{\mbox{\hyperlink{classEdge}{string}}}]{filename,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{structfinaldata}{finaldata}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$}]{res }\end{DoxyParamCaption})}
+
+
+
+Writes routing results to an output file. 
+
+This function prints the results of the routing calculation to a specified file based on the mode and possible restrictions.
+
+
+\begin{DoxyParams}{Parameters}
+{\em info} & The \doxylink{structgpsInfo}{gps\+Info} object containing the input data. \\
+\hline
+{\em filename} & The name of the file where the results will be written. \\
+\hline
+{\em res} & The final route data, containing all possible routes and their associated times. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{filesIO_8h_a32478a89219f862ff72dc11cc32aabe2}\label{filesIO_8h_a32478a89219f862ff72dc11cc32aabe2} 
+\index{filesIO.h@{filesIO.h}!printRoute@{printRoute}}
+\index{printRoute@{printRoute}!filesIO.h@{filesIO.h}}
+\doxysubsubsection{\texorpdfstring{printRoute()}{printRoute()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} print\+Route (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$}]{route,  }\item[{\mbox{\hyperlink{classEdge}{ofstream}} \&}]{out,  }\item[{\mbox{\hyperlink{classEdge}{string}}}]{mode }\end{DoxyParamCaption})}
+
+
+
+Prints a route\textquotesingle{}s information to an output stream. 
+
+The route is selected based on the given mode and it includes the sequence of location ids and the total time taken for the route.
+
+
+\begin{DoxyParams}{Parameters}
+{\em route} & The route information to print. \\
+\hline
+{\em out} & The output stream where the route information will be printed. \\
+\hline
+{\em mode} & The mode of transportation.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the route is successfully printed, otherwise false. 
+\end{DoxyReturn}
+\Hypertarget{filesIO_8h_a6859a80eb8329e533042c325c9808474}\label{filesIO_8h_a6859a80eb8329e533042c325c9808474} 
+\index{filesIO.h@{filesIO.h}!read\_file@{read\_file}}
+\index{read\_file@{read\_file}!filesIO.h@{filesIO.h}}
+\doxysubsubsection{\texorpdfstring{read\_file()}{read\_file()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{structgpsInfo}{gps\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ read\+\_\+file (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{string}} \&}]{file\+\_\+name }\end{DoxyParamCaption})}
+
+
+
+Reads input data from a file and loads it into the \doxylink{structgpsInfo}{gps\+Info} structure. 
+
+This function reads a file and extracts information about the routing mode, source, destination, walking time restrictions, and restricted/ignored nodes and edges.
+
+The function handles several settings\+:
+\begin{DoxyItemize}
+\item Mode\+: Determines if the route is driving, walking, or both (driving-\/walking).
+\item Source\+: The ID of the source location.
+\item Destination\+: The ID of the destination location.
+\item Max\+Walk\+Time\+: The maximum allowed walking time (if applicable).
+\item Avoid\+Nodes\+: A list of nodes to avoid in the route.
+\item Avoid\+Segments\+: A list of edge segments to avoid.
+\item Include\+Node\+: A specific node that must be included in the route.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em file\+\_\+name} & The name of the file to read data from.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+gps\+Info$<$\+T$>$ structure containing the parsed data from the file.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+The file is expected to contain key-\/value pairs in the format "{}\+Key\+:\+Value"{}, where each key corresponds to a different configuration setting. 
+\end{DoxyNote}

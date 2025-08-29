@@ -1,0 +1,130 @@
+\doxysection{/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/startup.h File Reference}
+\hypertarget{startup_8h}{}\label{startup_8h}\index{/home/vasco/Vasco/facul/DA/da-\/proj1/startup.h@{/home/vasco/Vasco/facul/DA/da-\/proj1/startup.h}}
+
+
+used to read the datasets given and generate a graph from them  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include "{}Model/graph.\+h"{}}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include "{}Model/graph.\+cpp"{}}\newline
+{\ttfamily \#include "{}Model/structs.\+h"{}}\newline
+Include dependency graph for startup.\+h\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ }\\\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{startup_8h_ad6364815e824f74d61c8fed9d18a6578}{load\+Vertex}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&\mbox{\hyperlink{classEdge}{G}})
+\begin{DoxyCompactList}\small\item\em Extracts vertices from a CVS file and adds them to the graph. \end{DoxyCompactList}\item 
+{\footnotesize template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ }\\\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{startup_8h_a5644e256f51b7dbbde34129603ad906b}{load\+Edges}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&\mbox{\hyperlink{classEdge}{G}})
+\begin{DoxyCompactList}\small\item\em Extracts edges from a CVS file and adds them to the graph. \end{DoxyCompactList}\item 
+{\footnotesize template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ }\\\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{startup_8h_a345d808e07445f2faaaaed1ef4df3c7d}{load\+Graph}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{G}})
+\begin{DoxyCompactList}\small\item\em Loads vertices and edges into the graph. \end{DoxyCompactList}\item 
+{\footnotesize template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ }\\\mbox{\hyperlink{classEdge}{T}} \mbox{\hyperlink{startup_8h_a0ab142b8a59c0e283c2b19c27e2de673}{find\+Id}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{G}}, \mbox{\hyperlink{classEdge}{string}} code)
+\begin{DoxyCompactList}\small\item\em Finds the ID associated with a location code. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+used to read the datasets given and generate a graph from them 
+
+\begin{DoxyVersion}{Version}
+\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{0.\+1} 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025-\/03-\/27
+\end{DoxyDate}
+\begin{DoxyCopyright}{Copyright}
+Copyright (c) 2025 
+\end{DoxyCopyright}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{startup_8h_a0ab142b8a59c0e283c2b19c27e2de673}\label{startup_8h_a0ab142b8a59c0e283c2b19c27e2de673} 
+\index{startup.h@{startup.h}!findId@{findId}}
+\index{findId@{findId}!startup.h@{startup.h}}
+\doxysubsubsection{\texorpdfstring{findId()}{findId()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{T}} find\+Id (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{G,  }\item[{\mbox{\hyperlink{classEdge}{string}}}]{code }\end{DoxyParamCaption})}
+
+
+
+Finds the ID associated with a location code. 
+
+This function searches for the vertice corresponding to a given location code in the graph and returns the id of this corresponding vertice.
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to which the vertices are added. \\
+\hline
+{\em code} & The location code.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+T the ID of the vertex associated with the given location code (or -\/1 if not found). 
+\end{DoxyReturn}
+\Hypertarget{startup_8h_a5644e256f51b7dbbde34129603ad906b}\label{startup_8h_a5644e256f51b7dbbde34129603ad906b} 
+\index{startup.h@{startup.h}!loadEdges@{loadEdges}}
+\index{loadEdges@{loadEdges}!startup.h@{startup.h}}
+\doxysubsubsection{\texorpdfstring{loadEdges()}{loadEdges()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} load\+Edges (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&}]{G }\end{DoxyParamCaption})}
+
+
+
+Extracts edges from a CVS file and adds them to the graph. 
+
+This function reads the distances information between locations from a CSV file ("{}\+Distances.\+csv"{}) and adds edges that represent these distances to the graph. The edges are bidirectional and the function sets their attributes, such as the locations names, the driving time and the walking time.
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to which the vertices are added.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+The program expects the distances data to be stored in a file called "{}\+Distances.\+csv"{} and for it to contain the location1 name, the location2 name, the driving time and the walking time. Both the driving and walking times are set in minutes and if they represented by a X it means that there is no time for that case. 
+\end{DoxyNote}
+\Hypertarget{startup_8h_a345d808e07445f2faaaaed1ef4df3c7d}\label{startup_8h_a345d808e07445f2faaaaed1ef4df3c7d} 
+\index{startup.h@{startup.h}!loadGraph@{loadGraph}}
+\index{loadGraph@{loadGraph}!startup.h@{startup.h}}
+\doxysubsubsection{\texorpdfstring{loadGraph()}{loadGraph()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} load\+Graph (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{G }\end{DoxyParamCaption})}
+
+
+
+Loads vertices and edges into the graph. 
+
+This function calls {\ttfamily load\+Vertex} and {\ttfamily load\+Edges} to load the graph\textquotesingle{}s vertices (locations) and edges(distances).
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to which the vertices are added.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+The graph is expected to be initialized before calling this function. 
+\end{DoxyNote}
+\Hypertarget{startup_8h_ad6364815e824f74d61c8fed9d18a6578}\label{startup_8h_ad6364815e824f74d61c8fed9d18a6578} 
+\index{startup.h@{startup.h}!loadVertex@{loadVertex}}
+\index{loadVertex@{loadVertex}!startup.h@{startup.h}}
+\doxysubsubsection{\texorpdfstring{loadVertex()}{loadVertex()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} load\+Vertex (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&}]{G }\end{DoxyParamCaption})}
+
+
+
+Extracts vertices from a CVS file and adds them to the graph. 
+
+This function reads the locations information from a CSV file ("{}\+Locations.\+csv"{}) and adds vertices that represent these locations to the graph. The function sets the attributes of the vertex, such as its location name, code, ID, and parking availability.
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to which the vertices are added.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+The program expects the location data to be stored in a file called "{}\+Locations.\+csv"{} and for it to contain the location name, its id, its code and its parking availability (1 for possible, 0 for impossible) 
+\end{DoxyNote}

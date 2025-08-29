@@ -1,0 +1,77 @@
+\doxysection{route\+Info\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structrouteInfo}{}\label{structrouteInfo}\index{routeInfo$<$ T $>$@{routeInfo$<$ T $>$}}
+
+
+Structure to store information about a specific route.  
+
+
+
+
+{\ttfamily \#include $<$structs.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{structrouteInfo_a7048e4f4da10f9a97bdb792d95bc21df}{operator=}} (\mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&\mbox{\hyperlink{classEdge}{temp}})
+\begin{DoxyCompactList}\small\item\em Overloaded assignment operator to copy data from another route. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structrouteInfo_a46d575b1071bab47b713f2dc8cdd7b78}\label{structrouteInfo_a46d575b1071bab47b713f2dc8cdd7b78} 
+\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ {\bfseries walking}
+\item 
+\Hypertarget{structrouteInfo_a675ffeabcff62415532754bc714b23c6}\label{structrouteInfo_a675ffeabcff62415532754bc714b23c6} 
+\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ {\bfseries driving}
+\item 
+\Hypertarget{structrouteInfo_a8c5315555a6b18857428355b2bb7f3a0}\label{structrouteInfo_a8c5315555a6b18857428355b2bb7f3a0} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries walking\+Time}
+\item 
+\Hypertarget{structrouteInfo_a1536989d6f11a0469e6c08d26947cda7}\label{structrouteInfo_a1536989d6f11a0469e6c08d26947cda7} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries driving\+Time}
+\item 
+\Hypertarget{structrouteInfo_a479c957a7975c7e508a30e1ed7e1bf38}\label{structrouteInfo_a479c957a7975c7e508a30e1ed7e1bf38} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries total\+Time}
+\item 
+\Hypertarget{structrouteInfo_a5112ef93dcc03c0e61aa476bea70e5ad}\label{structrouteInfo_a5112ef93dcc03c0e61aa476bea70e5ad} 
+\mbox{\hyperlink{classEdge}{T}} {\bfseries parking\+Id}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}}$>$\newline
+struct route\+Info$<$ T $>$}
+Structure to store information about a specific route. 
+
+This structure contains routes for walking and driving, along with the associated travel times, and the parking associated with the route.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & Data type representing a source/destination point (\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{e.\+g}., GPS coordinates or vertex identifiers). \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structrouteInfo_a7048e4f4da10f9a97bdb792d95bc21df}\label{structrouteInfo_a7048e4f4da10f9a97bdb792d95bc21df} 
+\index{routeInfo$<$ T $>$@{routeInfo$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!routeInfo$<$ T $>$@{routeInfo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\mbox{\hyperlink{classEdge}{\+::operator}}= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&}]{temp }\end{DoxyParamCaption})}
+
+
+
+Overloaded assignment operator to copy data from another route. 
+
+This method copies the data from the {\ttfamily temp} structure to the current structure.
+
+
+\begin{DoxyParams}{Parameters}
+{\em temp} & The other {\ttfamily \doxylink{structrouteInfo}{route\+Info}} structure to be copied. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/\+Model/structs.\+h\end{DoxyCompactItemize}

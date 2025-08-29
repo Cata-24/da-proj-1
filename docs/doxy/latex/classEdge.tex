@@ -1,0 +1,230 @@
+\doxysection{Edge\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classEdge}{}\label{classEdge}\index{Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{Edge}} (\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}orig, \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{classEdge}{int}} driving, \mbox{\hyperlink{classEdge}{int}} walking)
+\begin{DoxyCompactList}\small\item\em Constructs an edge between two vertices weights for driving and walking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEdge_a9a2de066dff8513dd788d553fc1d0c81}{get\+Dest}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the destination vertex of the edge. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge_a5c6ed08a69d97c2d40cfdb6fa94bb8ec}{get\+Driving}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the weight for driving. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classEdge_a2d36af60fa3dea16824bec12e5f68c58}{is\+Selected}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Checks if the edge is selected. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEdge_a40fc1470c5339203defca19b67c2535b}{get\+Orig}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the origin vertex of the edge. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEdge_af0a900f3006e47b9f363df7429298eeb}{get\+Reverse}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the reverse edge in a bidirectional graph. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge_afab3fee4d91dfa5f2f9fa1e7af898ac2}{get\+Walking}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the weight for walking. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classEdge_a08613574cc68ae3a96aff367ac07c781}{is\+Ignored}} () \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Checks if the edge is going to be ignored. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classEdge_aa3c62cf9f9127ea90b7bd3b59b005bf5}{set\+Ignored}} (\mbox{\hyperlink{classEdge}{bool}} ignored)
+\begin{DoxyCompactList}\small\item\em Sets if the edge should be ignored. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classEdge_a87c8402c5edd6729a2c934e2a0cce6fe}{set\+Selected}} (\mbox{\hyperlink{classEdge}{bool}} selected)
+\begin{DoxyCompactList}\small\item\em Sets the edge as selected or not. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classEdge_afe8f8429025756c63f38e8c6fde7382c}{set\+Reverse}} (\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}reverse)
+\begin{DoxyCompactList}\small\item\em Sets the reverse edge for bidirectional graphs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classEdge_ae4d65678b91bd9d814af4720ad87cd0c}\label{classEdge_ae4d65678b91bd9d814af4720ad87cd0c} 
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} {\bfseries dest}
+\item 
+\Hypertarget{classEdge_a527d7f05a3129b14c100db7e0539ea4f}\label{classEdge_a527d7f05a3129b14c100db7e0539ea4f} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries driving}
+\item 
+\Hypertarget{classEdge_a1248822c5e03b42881a685574f5c9d55}\label{classEdge_a1248822c5e03b42881a685574f5c9d55} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries walking}
+\item 
+\Hypertarget{classEdge_a5242549271b59544ad1189fb532b5bbe}\label{classEdge_a5242549271b59544ad1189fb532b5bbe} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries selected} = \mbox{\hyperlink{classEdge}{false}}
+\item 
+\Hypertarget{classEdge_a44060d8d1b29d6ac2e65873dd47259d0}\label{classEdge_a44060d8d1b29d6ac2e65873dd47259d0} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries ignored} = \mbox{\hyperlink{classEdge}{false}}
+\item 
+\Hypertarget{classEdge_a4510c31e0479f9d25f6e35d086887192}\label{classEdge_a4510c31e0479f9d25f6e35d086887192} 
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} {\bfseries orig}
+\item 
+\Hypertarget{classEdge_a6c1e5191f85afbd20cf6198815c9b079}\label{classEdge_a6c1e5191f85afbd20cf6198815c9b079} 
+\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} {\bfseries reverse} = \mbox{\hyperlink{classEdge}{nullptr}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classEdge_a5263d3883fe8a56539e371f79ff09efb}\label{classEdge_a5263d3883fe8a56539e371f79ff09efb} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!Edge@{Edge}}
+\index{Edge@{Edge}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Edge()}{Edge()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\mbox{\hyperlink{classEdge}{\+::\+Edge}} (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{orig,  }\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{dest,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{driving,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{walking }\end{DoxyParamCaption})}
+
+
+
+Constructs an edge between two vertices weights for driving and walking. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em orig} & Pointer to the initial vertex. \\
+\hline
+{\em dest} & Pointer to the destination vertex. \\
+\hline
+{\em driving} & Weight of the edge for driving. \\
+\hline
+{\em walking} & Weight of the edge for walking. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classEdge_a9a2de066dff8513dd788d553fc1d0c81}\label{classEdge_a9a2de066dff8513dd788d553fc1d0c81} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getDest@{getDest}}
+\index{getDest@{getDest}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getDest()}{getDest()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::get\+Dest (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the destination vertex of the edge. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the destination vertex. 
+\end{DoxyReturn}
+\Hypertarget{classEdge_a5c6ed08a69d97c2d40cfdb6fa94bb8ec}\label{classEdge_a5c6ed08a69d97c2d40cfdb6fa94bb8ec} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getDriving@{getDriving}}
+\index{getDriving@{getDriving}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getDriving()}{getDriving()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::get\+Driving (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the weight for driving. 
+
+\begin{DoxyReturn}{Returns}
+Driving weight. 
+\end{DoxyReturn}
+\Hypertarget{classEdge_a40fc1470c5339203defca19b67c2535b}\label{classEdge_a40fc1470c5339203defca19b67c2535b} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getOrig@{getOrig}}
+\index{getOrig@{getOrig}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getOrig()}{getOrig()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::get\+Orig (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the origin vertex of the edge. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the origin vertex. 
+\end{DoxyReturn}
+\Hypertarget{classEdge_af0a900f3006e47b9f363df7429298eeb}\label{classEdge_af0a900f3006e47b9f363df7429298eeb} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getReverse@{getReverse}}
+\index{getReverse@{getReverse}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getReverse()}{getReverse()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::get\+Reverse (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the reverse edge in a bidirectional graph. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the reverse edge, or nullptr if not set. 
+\end{DoxyReturn}
+\Hypertarget{classEdge_afab3fee4d91dfa5f2f9fa1e7af898ac2}\label{classEdge_afab3fee4d91dfa5f2f9fa1e7af898ac2} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getWalking@{getWalking}}
+\index{getWalking@{getWalking}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getWalking()}{getWalking()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::get\+Walking (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the weight for walking. 
+
+\begin{DoxyReturn}{Returns}
+Walking weight. 
+\end{DoxyReturn}
+\Hypertarget{classEdge_a08613574cc68ae3a96aff367ac07c781}\label{classEdge_a08613574cc68ae3a96aff367ac07c781} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!isIgnored@{isIgnored}}
+\index{isIgnored@{isIgnored}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{isIgnored()}{isIgnored()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::is\+Ignored (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Checks if the edge is going to be ignored. 
+
+\begin{DoxyReturn}{Returns}
+True if it is ignored, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classEdge_a2d36af60fa3dea16824bec12e5f68c58}\label{classEdge_a2d36af60fa3dea16824bec12e5f68c58} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!isSelected@{isSelected}}
+\index{isSelected@{isSelected}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{isSelected()}{isSelected()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::is\+Selected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Checks if the edge is selected. 
+
+\begin{DoxyReturn}{Returns}
+True if selected, otherwise false. 
+\end{DoxyReturn}
+\Hypertarget{classEdge_aa3c62cf9f9127ea90b7bd3b59b005bf5}\label{classEdge_aa3c62cf9f9127ea90b7bd3b59b005bf5} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!setIgnored@{setIgnored}}
+\index{setIgnored@{setIgnored}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setIgnored()}{setIgnored()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::set\+Ignored (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{bool}}}]{ignored }\end{DoxyParamCaption})}
+
+
+
+Sets if the edge should be ignored. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ignored} & True to ignore the edge, otherwise false. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classEdge_afe8f8429025756c63f38e8c6fde7382c}\label{classEdge_afe8f8429025756c63f38e8c6fde7382c} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!setReverse@{setReverse}}
+\index{setReverse@{setReverse}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setReverse()}{setReverse()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::set\+Reverse (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{reverse }\end{DoxyParamCaption})}
+
+
+
+Sets the reverse edge for bidirectional graphs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em reverse} & Pointer to the reverse edge. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classEdge_a87c8402c5edd6729a2c934e2a0cce6fe}\label{classEdge_a87c8402c5edd6729a2c934e2a0cce6fe} 
+\index{Edge$<$ T $>$@{Edge$<$ T $>$}!setSelected@{setSelected}}
+\index{setSelected@{setSelected}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setSelected()}{setSelected()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::set\+Selected (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{bool}}}]{selected }\end{DoxyParamCaption})}
+
+
+
+Sets the edge as selected or not. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em selected} & True to select, otherwise false. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/\+Model/edge.\+h\end{DoxyCompactItemize}

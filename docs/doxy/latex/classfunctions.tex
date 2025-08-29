@@ -1,0 +1,245 @@
+\doxysection{functions\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classfunctions}{}\label{classfunctions}\index{functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classfunctions_adc3f947f7a6234bf49d728e8d6b594dc}{relax}} (\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{edge}}, \mbox{\hyperlink{classEdge}{string}} mode)
+\begin{DoxyCompactList}\small\item\em Uses edge relaxation to update the shortest path to a vertex. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions_a7d3abe50c1ff1ccebab91d25cc3e48e8}{solve}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{g}}, \mbox{\hyperlink{structgpsInfo}{gps\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ info)
+\begin{DoxyCompactList}\small\item\em Solves the routing problem by determining the best path between the source and destination. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions_a02ff0035ddf65763027d825f080d6e4f}{dijkstra}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{g}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&\mbox{\hyperlink{classEdge}{origin}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&destination, \mbox{\hyperlink{classEdge}{string}} mode)
+\begin{DoxyCompactList}\small\item\em Dijkstra\textquotesingle{}s shortest path algorithm. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions_af3a5897d7686e44fe9d6742cb207bd13}{alternative}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{g}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&\mbox{\hyperlink{classEdge}{origin}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&destination, \mbox{\hyperlink{classEdge}{string}} mode, \mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \mbox{\hyperlink{classEdge}{best}})
+\begin{DoxyCompactList}\small\item\em Finds an alternative route by temporarily ignoring edges. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions_a802c4a070f8e9d2c745387dbfbf157f3}{ignore\+Restrict}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{g}}, \mbox{\hyperlink{structgpsInfo}{gps\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ info)
+\begin{DoxyCompactList}\small\item\em Computes the shortest possible route ignoring restricted nodes and/or segments. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \mbox{\hyperlink{classfunctions_a2199b2fa5dd1509198643968b39b78f9}{get\+Res\+Vector}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{g}}, \mbox{\hyperlink{classEdge}{T}} dest, \mbox{\hyperlink{classEdge}{int}} \&\mbox{\hyperlink{classEdge}{time}}, \mbox{\hyperlink{classEdge}{string}} mode)
+\begin{DoxyCompactList}\small\item\em Retrives the path vector from Dijkstra\textquotesingle{}s results. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions_af9573c6967a76eb8ef5b2ae77626606b}{eco\+\_\+friendly}} (\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{g}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&\mbox{\hyperlink{classEdge}{origin}}, \mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&destination, \mbox{\hyperlink{classEdge}{int}} max\+Walking\+Time)
+\begin{DoxyCompactList}\small\item\em Computes the best eco-\/friendly-\/route, that is, that envolves driving and walking and thats in consideration the maximum time the user intends to walk. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classfunctions_ab9b7a16067e1225ad6d388083f0966c0}{compare\+Eco}} (\mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&\mbox{\hyperlink{classEdge}{a}}, \mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&\mbox{\hyperlink{classEdge}{temp}}, \mbox{\hyperlink{classEdge}{int}} \mbox{\hyperlink{classEdge}{max\+Walk\+Time}})
+\begin{DoxyCompactList}\small\item\em Compares two two potential eco-\/friendly routes (a and temp) based on total travel time and walking time. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classfunctions_a4fa7d8d24dd99d7cc5b22db50dda872e}{check\+Path}} (\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ path, \mbox{\hyperlink{classEdge}{T}} \mbox{\hyperlink{classEdge}{origin}})
+\begin{DoxyCompactList}\small\item\em Checks if a given path starts at the specified origin. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classfunctions_a6a8854c1b7e1f3a94e4f294b090fe134}\label{classfunctions_a6a8854c1b7e1f3a94e4f294b090fe134} 
+\mbox{\hyperlink{structfinaldata}{finaldata}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ {\bfseries final\+Result}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classfunctions_af3a5897d7686e44fe9d6742cb207bd13}\label{classfunctions_af3a5897d7686e44fe9d6742cb207bd13} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!alternative@{alternative}}
+\index{alternative@{alternative}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{alternative()}{alternative()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::alternative (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{g,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&}]{origin,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&}]{destination,  }\item[{\mbox{\hyperlink{classEdge}{string}}}]{mode,  }\item[{\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$}]{best }\end{DoxyParamCaption})}
+
+
+
+Finds an alternative route by temporarily ignoring edges. 
+
+Firstly this function goes through the edges in the best route and marks them as "{}ignored"{}. Then it reruns the Dijkstra\textquotesingle{}s algorithm to find a new shortest path while avoidinging the previously traversed edges.
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Pointer to the object in the graph. \\
+\hline
+{\em origin} & The starting point. \\
+\hline
+{\em destination} & The ending point. \\
+\hline
+{\em mode} & The mode of transportation. \\
+\hline
+{\em best} & Vector that contains the best-\/known path.\\
+\hline
+\end{DoxyParams}
+Complexity O(n log n) since it needs to modify the edges and then rerun Dijkstra. \Hypertarget{classfunctions_a4fa7d8d24dd99d7cc5b22db50dda872e}\label{classfunctions_a4fa7d8d24dd99d7cc5b22db50dda872e} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!checkPath@{checkPath}}
+\index{checkPath@{checkPath}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{checkPath()}{checkPath()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::check\+Path (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$}]{path,  }\item[{\mbox{\hyperlink{classEdge}{T}}}]{origin }\end{DoxyParamCaption})}
+
+
+
+Checks if a given path starts at the specified origin. 
+
+The function checks if the first element of the path matches the origin.
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & The path that is going to be checked. \\
+\hline
+{\em origin} & The starting point.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the path starts at the origin, false otherwise.
+\end{DoxyReturn}
+Complexity O(1) since it only checks the first element of the path vector. \Hypertarget{classfunctions_ab9b7a16067e1225ad6d388083f0966c0}\label{classfunctions_ab9b7a16067e1225ad6d388083f0966c0} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!compareEco@{compareEco}}
+\index{compareEco@{compareEco}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{compareEco()}{compareEco()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::compare\+Eco (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&}]{a,  }\item[{\mbox{\hyperlink{structrouteInfo}{route\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&}]{temp,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{max\+Walk\+Time }\end{DoxyParamCaption})}
+
+
+
+Compares two two potential eco-\/friendly routes (a and temp) based on total travel time and walking time. 
+
+The function checks if the total travel time of the temp route is smaller, and consequently better than the a route. If they are the same, it checks to see which route has a longer walking time. If a has no walking time, it is automatically replaced by temp. If temp is found to be better, it swaps the values of a and temp.
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & The first route option. \\
+\hline
+{\em temp} & The second route option. \\
+\hline
+{\em max\+Walk\+Time} & The maximum time the user wants to walk, walktime should be the closest to it. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the temp option is better than the a option in terms of walking and total times, false otherwise.
+\end{DoxyReturn}
+Complexity O(1) because it is simple comparisons. \Hypertarget{classfunctions_a02ff0035ddf65763027d825f080d6e4f}\label{classfunctions_a02ff0035ddf65763027d825f080d6e4f} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!dijkstra@{dijkstra}}
+\index{dijkstra@{dijkstra}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{dijkstra()}{dijkstra()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::dijkstra (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{g,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&}]{origin,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&}]{destination,  }\item[{\mbox{\hyperlink{classEdge}{string}}}]{mode }\end{DoxyParamCaption})}
+
+
+
+Dijkstra\textquotesingle{}s shortest path algorithm. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Pointer to the object in the graph. \\
+\hline
+{\em origin} & The starting point. \\
+\hline
+{\em destination} & The ending point. \\
+\hline
+{\em mode} & The mode of transportation.\\
+\hline
+\end{DoxyParams}
+Complexity O((V+E)logV) \Hypertarget{classfunctions_af9573c6967a76eb8ef5b2ae77626606b}\label{classfunctions_af9573c6967a76eb8ef5b2ae77626606b} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!eco\_friendly@{eco\_friendly}}
+\index{eco\_friendly@{eco\_friendly}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{eco\_friendly()}{eco\_friendly()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::eco\+\_\+friendly (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{g,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&}]{origin,  }\item[{\mbox{\hyperlink{classEdge}{const}} \mbox{\hyperlink{classEdge}{T}} \&}]{destination,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{max\+Walking\+Time }\end{DoxyParamCaption})}
+
+
+
+Computes the best eco-\/friendly-\/route, that is, that envolves driving and walking and thats in consideration the maximum time the user intends to walk. 
+
+First it checks if either the origin or destination are a parking node or if they are adjacent nodes, which isn\textquotesingle{}t allowed. Then it checks to see if there any parking nodes and, for each of them, it calculates the driving route to the parking node, followed by the walking route to the destination, ensuring that the total walking time doesn\textquotesingle{}t exceed the maximum walking time limit. Finally it compares the driving and walking times of different routes, selecting the one with the shortest total time. If there isn\textquotesingle{}t any route that meet the time limit it goes to the best alternative routes that have been previously saved.
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Pointer to the object in the graph. \\
+\hline
+{\em origin} & The starting point. \\
+\hline
+{\em destination} & The ending point. \\
+\hline
+{\em max\+Walking\+Time} & The maximum time that the user wants to walk.\\
+\hline
+\end{DoxyParams}
+Complexity O(P \texorpdfstring{$\ast$}{*} (V + E) log V) since it runs the Dijkstra algorithm for each parking node (P). \Hypertarget{classfunctions_a2199b2fa5dd1509198643968b39b78f9}\label{classfunctions_a2199b2fa5dd1509198643968b39b78f9} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!getResVector@{getResVector}}
+\index{getResVector@{getResVector}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getResVector()}{getResVector()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{vector}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::get\+Res\+Vector (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{g,  }\item[{\mbox{\hyperlink{classEdge}{T}}}]{dest,  }\item[{\mbox{\hyperlink{classEdge}{int}} \&}]{time,  }\item[{\mbox{\hyperlink{classEdge}{string}}}]{mode }\end{DoxyParamCaption})}
+
+
+
+Retrives the path vector from Dijkstra\textquotesingle{}s results. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Pointer to the object in the graph. \\
+\hline
+{\em dest} & The ending point. \\
+\hline
+{\em time} & Reference that stores the total travel time. \\
+\hline
+{\em mode} & The mode of transportation.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vector$<$\+T$>$ The vector that contains the shortest path possible.
+\end{DoxyReturn}
+Complexity O(\+V) because it only needs go through all the vertices to trace back the shortest path. \Hypertarget{classfunctions_a802c4a070f8e9d2c745387dbfbf157f3}\label{classfunctions_a802c4a070f8e9d2c745387dbfbf157f3} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!ignoreRestrict@{ignoreRestrict}}
+\index{ignoreRestrict@{ignoreRestrict}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{ignoreRestrict()}{ignoreRestrict()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::ignore\+Restrict (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{g,  }\item[{\mbox{\hyperlink{structgpsInfo}{gps\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$}]{info }\end{DoxyParamCaption})}
+
+
+
+Computes the shortest possible route ignoring restricted nodes and/or segments. 
+
+This function handles restricted routes by first marking specific vertices and edges as "{}ignored"{} based on user input. Then it checks if there is no point that the user wants to include and runs Dijkstra’s algorithm. If there is a point that the user specified that they want to include, it runs two Dijkstra’s algorithm\+: the first one from the origin to the point we want to include, and the second one from the "{}include"{} point to the destination. Finally it merges them to create the shortest possible path acording to the restrictions
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Pointer to the object in the graph. \\
+\hline
+{\em info} & The GPS info containing restricted nodes and edges.\\
+\hline
+\end{DoxyParams}
+Complexity O((V + E) log V), it marks teh ignored elements and executes the Dijkstra. \Hypertarget{classfunctions_adc3f947f7a6234bf49d728e8d6b594dc}\label{classfunctions_adc3f947f7a6234bf49d728e8d6b594dc} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!relax@{relax}}
+\index{relax@{relax}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{relax()}{relax()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::relax (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{edge,  }\item[{\mbox{\hyperlink{classEdge}{string}}}]{mode }\end{DoxyParamCaption})}
+
+
+
+Uses edge relaxation to update the shortest path to a vertex. 
+
+This function is used in Dijkstra to checks if the current known distance to the destination vertex can be improved by taking the current edge from the origin vertex. If so, it updates the distance and the path to the destination.
+
+
+\begin{DoxyParams}{Parameters}
+{\em edge} & The edge that is relaxed. \\
+\hline
+{\em mode} & The mode of transportation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the relaxation ocurred, and the vertex distance was updated, false otherwise.
+\end{DoxyReturn}
+Complexity O(1) because this envolves basic arithmetic and condition checking. \Hypertarget{classfunctions_a7d3abe50c1ff1ccebab91d25cc3e48e8}\label{classfunctions_a7d3abe50c1ff1ccebab91d25cc3e48e8} 
+\index{functions$<$ T $>$@{functions$<$ T $>$}!solve@{solve}}
+\index{solve@{solve}!functions$<$ T $>$@{functions$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{solve()}{solve()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classfunctions}{functions}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::solve (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGraph}{Graph}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{g,  }\item[{\mbox{\hyperlink{structgpsInfo}{gps\+Info}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$}]{info }\end{DoxyParamCaption})}
+
+
+
+Solves the routing problem by determining the best path between the source and destination. 
+
+This function checks the mode of transportation and calculates the optimal route based on the input data. If the mode is "{}c"{} (eco-\/friendly mode), it calls the {\ttfamily eco\+\_\+friendly} function to determine the best eco-\/friendly route. If the mode is not restricted, it runs Dijkstra\textquotesingle{}s algorithm to find the shortest path for driving, stores the best route, then computes an alternative route, and stores the results. If restrictions are applied, it calls the {\ttfamily ignore\+Restrict} function to calculate a path while ignoring specific restricted nodes and edges.
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & pointer to the object in the graph. \\
+\hline
+{\em info} & the gps information containing the routing preferences.\\
+\hline
+\end{DoxyParams}
+Complexity O((V + E) log V) because it calls \doxylink{classfunctions_af9573c6967a76eb8ef5b2ae77626606b}{eco\+\_\+friendly()}, \doxylink{classfunctions_af3a5897d7686e44fe9d6742cb207bd13}{alternative()}, \doxylink{classfunctions_a802c4a070f8e9d2c745387dbfbf157f3}{ignore\+Restrict()} or in the worst case \doxylink{classfunctions_a02ff0035ddf65763027d825f080d6e4f}{dijkstra()}. 
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/\mbox{\hyperlink{functions_8h}{functions.\+h}}\end{DoxyCompactItemize}

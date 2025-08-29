@@ -1,0 +1,108 @@
+\doxysection{Mutable\+Priority\+Queue.\+h}
+\hypertarget{MutablePriorityQueue_8h_source}{}\label{MutablePriorityQueue_8h_source}\index{/home/vasco/Vasco/facul/DA/da-\/proj1/Model/MutablePriorityQueue.h@{/home/vasco/Vasco/facul/DA/da-\/proj1/Model/MutablePriorityQueue.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Original\ code\ by\ Gonçalo\ Leão}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Updated\ by\ DA\ 2024/2025\ Team}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ MUTABLE\_H}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ MUTABLE\_H}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMutablePriorityQueue}{MutablePriorityQueue}}\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ std::vector<M\ *>\ H;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ heapifyUp(\textcolor{keywordtype}{unsigned}\ i);}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ heapifyDown(\textcolor{keywordtype}{unsigned}\ i);}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ set(\textcolor{keywordtype}{unsigned}\ i,\ M\ *\ x);}
+\DoxyCodeLine{00029\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{classMutablePriorityQueue_a4d4d12a8c7d8f9fa88d3142e09f764f6}{MutablePriorityQueue}}();}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMutablePriorityQueue_a3cfb95724838a02bfae84c23156b1530}{insert}}(M\ *\ x);}
+\DoxyCodeLine{00032\ \ \ \ \ M\ *\ \mbox{\hyperlink{classMutablePriorityQueue_af47686310dc556773819d2ba0fdb1255}{extractMin}}();}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMutablePriorityQueue_a487b80554cf82afc8c1978f156dc1df3}{decreaseKey}}(M\ *\ x);}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classMutablePriorityQueue_a502df7a510f7d9970f89a0b5900cf581}{empty}}();}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ Index\ calculations}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ parent(i)\ ((i)\ /\ 2)}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ leftChild(i)\ ((i)\ *\ 2)}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00047\ \mbox{\hyperlink{classMutablePriorityQueue_a4d4d12a8c7d8f9fa88d3142e09f764f6}{MutablePriorityQueue<M>::MutablePriorityQueue}}()\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ H.push\_back(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ indices\ will\ be\ used\ starting\ in\ 1}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ to\ facilitate\ parent/child\ calculations}}
+\DoxyCodeLine{00051\ \}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00061\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classMutablePriorityQueue_a502df7a510f7d9970f89a0b5900cf581}{MutablePriorityQueue<M>::empty}}()\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{return}\ H.size()\ ==\ 1;}
+\DoxyCodeLine{00063\ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00075\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00076\ M*\ \mbox{\hyperlink{classMutablePriorityQueue_af47686310dc556773819d2ba0fdb1255}{MutablePriorityQueue<M>::extractMin}}()\ \{}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{auto}\ x\ =\ H[1];}
+\DoxyCodeLine{00078\ \ \ \ \ H[1]\ =\ H.back();}
+\DoxyCodeLine{00079\ \ \ \ \ H.pop\_back();}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordflow}{if}(H.size()\ >\ 1)\ heapifyDown(1);}
+\DoxyCodeLine{00081\ \ \ \ \ x-\/>queueIndex\ =\ 0;}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{return}\ x;}
+\DoxyCodeLine{00083\ \}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00094\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00095\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMutablePriorityQueue_a3cfb95724838a02bfae84c23156b1530}{MutablePriorityQueue<M>::insert}}(M\ *x)\ \{}
+\DoxyCodeLine{00096\ \ \ \ \ H.push\_back(x);}
+\DoxyCodeLine{00097\ \ \ \ \ heapifyUp(H.size()-\/1);}
+\DoxyCodeLine{00098\ \}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00109\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00110\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMutablePriorityQueue_a487b80554cf82afc8c1978f156dc1df3}{MutablePriorityQueue<M>::decreaseKey}}(M\ *x)\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ heapifyUp(x-\/>queueIndex);}
+\DoxyCodeLine{00112\ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00123\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00124\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMutablePriorityQueue}{MutablePriorityQueue<M>::heapifyUp}}(\textcolor{keywordtype}{unsigned}\ i)\ \{}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keyword}{auto}\ x\ =\ H[i];}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordflow}{while}\ (i\ >\ 1\ \&\&\ *x\ <\ *H[parent(i)])\ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ set(i,\ H[parent(i)]);}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ i\ =\ parent(i);}
+\DoxyCodeLine{00129\ \ \ \ \ \}}
+\DoxyCodeLine{00130\ \ \ \ \ set(i,\ x);}
+\DoxyCodeLine{00131\ \}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00142\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00143\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMutablePriorityQueue}{MutablePriorityQueue<M>::heapifyDown}}(\textcolor{keywordtype}{unsigned}\ i)\ \{}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keyword}{auto}\ x\ =\ H[i];}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})\ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ k\ =\ leftChild(i);}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (k\ >=\ H.size())}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (k+1\ <\ H.size()\ \&\&\ *H[k+1]\ <\ *H[k])}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ ++k;\ \textcolor{comment}{//\ right\ child\ of\ i}}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ !\ (*H[k]\ <\ *x)\ )}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ set(i,\ H[k]);}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ i\ =\ k;}
+\DoxyCodeLine{00155\ \ \ \ \ \}}
+\DoxyCodeLine{00156\ \ \ \ \ set(i,\ x);}
+\DoxyCodeLine{00157\ \}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00166\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ M>}
+\DoxyCodeLine{00167\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMutablePriorityQueue}{MutablePriorityQueue<M>::set}}(\textcolor{keywordtype}{unsigned}\ i,\ M\ *\ x)\ \{}
+\DoxyCodeLine{00168\ \ \ \ \ H[i]\ =\ x;}
+\DoxyCodeLine{00169\ \ \ \ \ x-\/>queueIndex\ =\ i;}
+\DoxyCodeLine{00170\ \}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//MUTABLE\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,329 @@
+\doxysection{/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/functions.h}
+\hypertarget{functions_8h_source}{}\label{functions_8h_source}\mbox{\hyperlink{functions_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ FUNCTIONS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ FUNCTIONS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}./Model/graph.h"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}./Model/vertex.h"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}./Model/edge.h"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}./Model/MutablePriorityQueue.h"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}Model/structs.h"{}}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classfunctions}{functions}}\ \{}
+\DoxyCodeLine{00024\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classfunctions_adc3f947f7a6234bf49d728e8d6b594dc}{relax}}(\mbox{\hyperlink{classEdge}{Edge<T>}}\ *edge,\ \textcolor{keywordtype}{string}\ mode);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_a7d3abe50c1ff1ccebab91d25cc3e48e8}{solve}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *\ g,\ \mbox{\hyperlink{structgpsInfo}{gpsInfo<T>}}\ info);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_a02ff0035ddf65763027d825f080d6e4f}{dijkstra}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *\ g,\ \textcolor{keyword}{const}\ T\ \&origin,\ \textcolor{keyword}{const}\ T\ \&destination,\ \textcolor{keywordtype}{string}\ mode);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_af3a5897d7686e44fe9d6742cb207bd13}{alternative}}(\mbox{\hyperlink{classGraph}{Graph<T>}}*\ g,\ \textcolor{keyword}{const}\ T\ \&origin,\ \textcolor{keyword}{const}\ T\ \&destination,\ \textcolor{keywordtype}{string}\ mode,\ vector<T>\ best);}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_a802c4a070f8e9d2c745387dbfbf157f3}{ignoreRestrict}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *g,\ \mbox{\hyperlink{structgpsInfo}{gpsInfo<T>}}\ info);}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00118\ \ \ \ \ vector<T>\ \mbox{\hyperlink{classfunctions_a2199b2fa5dd1509198643968b39b78f9}{getResVector}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *g,\ T\ dest,\ \textcolor{keywordtype}{int}\ \&time,\ \textcolor{keywordtype}{string}\ mode);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_af9573c6967a76eb8ef5b2ae77626606b}{eco\_friendly}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *g,\ \textcolor{keyword}{const}\ T\ \&origin,\ \textcolor{keyword}{const}\ T\ \&destination,\ \textcolor{keywordtype}{int}\ maxWalkingTime);}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classfunctions_ab9b7a16067e1225ad6d388083f0966c0}{compareEco}}(\mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ \&a,\ \mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ \&temp,\ \textcolor{keywordtype}{int}\ maxWalkTime);}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classfunctions_a4fa7d8d24dd99d7cc5b22db50dda872e}{checkPath}}(vector<T>\ path,\ T\ origin);}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{comment}{//Stores\ the\ final\ computed\ results.}}
+\DoxyCodeLine{00174\ \ \ \ \ \mbox{\hyperlink{structfinaldata}{finaldata<T>}}\ finalResult;}
+\DoxyCodeLine{00175\ \};}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00178\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_a7d3abe50c1ff1ccebab91d25cc3e48e8}{functions<T>::solve}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *\ g,\ \mbox{\hyperlink{structgpsInfo}{gpsInfo<T>}}\ info)\ \{}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{comment}{//\ Ignores\ edges\ and\ vertexes\ that\ are\ restricted.}}
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ v\ :\ info.ignoredVertex)\ \{}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ vertex\ =\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(v);}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ vertex-\/>setIgnored(\textcolor{keyword}{true});}
+\DoxyCodeLine{00183\ \ \ \ \ \}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ info.ignoredEdge)\ \{}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ v1\ =\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(e.first);}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ v2\ =\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(e.second);}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ edge\ :\ v1-\/>getAdj())\ \{}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (edge-\/>getDest()\ ==\ v2)\ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ edge-\/>setIgnored(\textcolor{keyword}{true});}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00193\ \ \ \ \ \}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{comment}{//\ If\ the\ mode\ is\ 'c',\ calculates\ the\ eco-\/friendly\ route.}}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{keywordflow}{if}\ (info.mode\ ==\ \textcolor{stringliteral}{"{}c"{}})\ \{}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ eco\_friendly(g,\ info.source,\ info.destination,\ info.maxWalkingTime);}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00200\ \ \ \ \ \}}
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{comment}{//\ If\ there\ are\ no\ restrictions,\ uses\ Dijkstra's\ algorithm.}}
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{keywordflow}{if}\ (!info.restricted)\ \{}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ dijkstra(g,\ info.source,\ info.destination,\ info.mode);}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ best\ driving\ route\ and\ its\ total\ time.}}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ time\ =\ 0;}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ vector<T>\ path\ =\ getResVector(g,\ info.destination,\ time,\ info.mode);}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Check\ if\ the\ path\ is\ valid\ (starts\ from\ the\ source),\ otherwise\ reset\ it.}}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!checkPath(path,\ info.source))\ \{}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ path\ =\ \{\};}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ finalResult.bestDrivingRoute.driving\ =\ path;}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ finalResult.bestDrivingRoute.drivingTime\ =\ time;}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ alternative\ route\ ignoring\ edges\ from\ the\ best\ route.}}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ alternative(g,\ info.source,\ info.destination,\ info.mode,\ path);}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ best\ alternative\ route\ and\ its\ totyal\ time.}}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ time1\ =\ 0;}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ vector<T>\ alter\ =\ getResVector(g,\ info.destination,\ time1,\ info.mode);}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Check\ if\ the\ path\ is\ valid\ (starts\ from\ the\ source),\ otherwise\ reset\ it.}}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!checkPath(alter,\ info.source))\ \{}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ alter\ =\ \{\};}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ finalResult.alternativeDrivingRoute.driving\ =\ alter;}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ finalResult.alternativeDrivingRoute.drivingTime\ =\ time1;}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00233\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ there\ are\ restricted\ call\ IgnoreRestrict().}}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ ignoreRestrict(g,\ info);}
+\DoxyCodeLine{00236\ \ \ \ \ \}}
+\DoxyCodeLine{00237\ \}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00240\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classfunctions_adc3f947f7a6234bf49d728e8d6b594dc}{functions<T>::relax}}(\mbox{\hyperlink{classEdge}{Edge<T>}}\ *edge,\ \textcolor{keywordtype}{string}\ mode)\ \{}
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keyword}{auto}\ orig\ =\ edge-\/>\mbox{\hyperlink{classEdge_a40fc1470c5339203defca19b67c2535b}{getOrig}}();}
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{keyword}{auto}\ dest\ =\ edge-\/>\mbox{\hyperlink{classEdge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}();}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordtype}{int}\ weight;}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordflow}{if}\ (mode\ ==\ \textcolor{stringliteral}{"{}a"{}})\ \{weight\ =\ edge-\/>\mbox{\hyperlink{classEdge_a5c6ed08a69d97c2d40cfdb6fa94bb8ec}{getDriving}}();\}}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keywordflow}{else}\ \{weight\ =\ edge-\/>\mbox{\hyperlink{classEdge_afab3fee4d91dfa5f2f9fa1e7af898ac2}{getWalking}}();\}}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{comment}{//\ If\ a\ shorter\ path\ is\ found,\ update\ the\ destination's\ distance\ and\ set\ the\ edge\ as\ part\ of\ the\ path.}}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordflow}{if}\ (orig-\/>getDist()\ +\ weight\ <\ dest-\/>getDist())\ \{}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ dest-\/>setDist(orig-\/>getDist()\ +\ weight);}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ dest-\/>setPath(edge);}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00252\ \ \ \ \ \}}
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00254\ \}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00257\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_a02ff0035ddf65763027d825f080d6e4f}{functions<T>::dijkstra}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *\ g,\ \textcolor{keyword}{const}\ T\ \&origin,\ \textcolor{keyword}{const}\ T\ \&destination,\ \textcolor{keywordtype}{string}\ mode)\ \{}
+\DoxyCodeLine{00258\ \ \ \ \ \mbox{\hyperlink{classMutablePriorityQueue}{MutablePriorityQueue<Vertex<T>}}>\ q;}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{comment}{//\ Initialize\ all\ vertices\ with\ infinite\ distance\ and\ no\ path.}}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ v\ :\ g-\/>\mbox{\hyperlink{classGraph_a41624b03fcb6bd29e4df574a1ec58541}{getVertexSet}}())\ \{}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ v-\/>setDist(INF);}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ v-\/>setPath(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00264\ \ \ \ \ \}}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{comment}{//\ change\ the\ starting\ vertex\ to\ 0.}}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{keyword}{auto}\ s\ =\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(origin);}
+\DoxyCodeLine{00268\ \ \ \ \ s-\/>setDist(0);}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ q.\mbox{\hyperlink{classMutablePriorityQueue_a3cfb95724838a02bfae84c23156b1530}{insert}}(s);\ \textcolor{comment}{//\ Insert\ the\ origin\ vertex\ into\ the\ priority\ queue.}}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{comment}{//\ Execute\ Dijkstra's\ algorithm\ until\ we\ reach\ destination.}}
+\DoxyCodeLine{00274\ \ \ \ \ \textcolor{keywordflow}{while}(\ !\ q.\mbox{\hyperlink{classMutablePriorityQueue_a502df7a510f7d9970f89a0b5900cf581}{empty}}()\ )\ \{}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ v\ =\ q.\mbox{\hyperlink{classMutablePriorityQueue_af47686310dc556773819d2ba0fdb1255}{extractMin}}();}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Stop\ if\ we\ reached\ destination.}}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (v-\/>getInfo()\ ==\ destination)\ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ e\ :\ v-\/>getAdj())\ \{}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((e-\/>getDriving()\ ==\ 0\ \&\&\ mode\ ==\ \textcolor{stringliteral}{"{}a"{}})\ ||\ e-\/>isIgnored()\ ||\ e-\/>getDest()-\/>isIgnored())\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ oldDist\ =\ e-\/>getDest()-\/>getDist();}
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Relax\ the\ edge\ and\ update\ the\ destination's\ distance\ and\ path.}}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (relax(e,\ mode))\ \{}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (oldDist\ ==\ INF)\ \{}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ q.\mbox{\hyperlink{classMutablePriorityQueue_a3cfb95724838a02bfae84c23156b1530}{insert}}(e-\/>getDest());}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ q.\mbox{\hyperlink{classMutablePriorityQueue_a487b80554cf82afc8c1978f156dc1df3}{decreaseKey}}(e-\/>getDest());}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00294\ \ \ \ \ \}}
+\DoxyCodeLine{00295\ \}}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00299\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_af3a5897d7686e44fe9d6742cb207bd13}{functions<T>::alternative}}(\mbox{\hyperlink{classGraph}{Graph<T>}}*\ g,\ \textcolor{keyword}{const}\ T\ \&orig,\ \textcolor{keyword}{const}\ T\ \&dest,\ \textcolor{keywordtype}{string}\ mode,\ vector<T>\ best)\ \{}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ \ \ \ \ \textcolor{comment}{//\ Mark\ each\ edge\ in\ the\ best\ route\ as\ ignored}}
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ best.size()\ -\/\ 1;\ i++)\ \{}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ v1\ =\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(best[i]);}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ v2\ =\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(best[i\ +\ 1]);}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v1-\/>getAdj())\ \{}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>getDest()\ ==\ v2)\ \{}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>setIgnored(\textcolor{keyword}{true});}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00310\ \ \ \ \ \}}
+\DoxyCodeLine{00311\ \ \ \ \ \textcolor{comment}{//\ Run\ Dijkstra\ again\ to\ find\ the\ alternative\ route.}}
+\DoxyCodeLine{00312\ \ \ \ \ dijkstra(g,\ orig,\ dest,\ mode);}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ \}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00316\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00317\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_a802c4a070f8e9d2c745387dbfbf157f3}{functions<T>::ignoreRestrict}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *g,\ \mbox{\hyperlink{structgpsInfo}{gpsInfo<T>}}\ info)\ \{}
+\DoxyCodeLine{00318\ \ \ \ \ vector<T>\ first;}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{keywordtype}{int}\ time\ =\ 0;}
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{keywordflow}{if}\ (info.include\ ==\ 0)\ \{}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Run\ Dijkstra\ from\ the\ source\ to\ the\ destination.}}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ dijkstra(g,\ info.source,\ info.destination,\ info.mode);}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ first\ =\ getResVector(g,\ info.destination,\ time,\ info.mode);}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!checkPath(first,\ info.source))\ \{}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ first\ =\ \{\};}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00327\ \ \ \ \ \}}
+\DoxyCodeLine{00328\ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ there's\ an\ include\ node,\ split\ the\ route\ into\ two\ parts}}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ dijkstra(g,\ info.source,\ info.include,\ info.mode);}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ first\ =\ getResVector(g,\ info.include,\ time,\ info.mode);}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ dijkstra(g,\ info.include,\ info.destination,\ info.mode);}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ vector<T>\ second\ =\ getResVector(g,\ info.destination,\ time,\ info.mode);}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ first.pop\_back();\ \textcolor{comment}{//\ Remove\ the\ duplicate\ 'include'\ node\ from\ the\ first\ part.}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!checkPath(first,\ info.source)\ ||\ !checkPath(second,\ info.include))\ \{}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ first\ =\ \{\};}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ second\ =\ \{\};}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Concatenate\ the\ first\ and\ second\ paths.}}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ first.insert(first.end(),\ second.begin(),\ second.end());}
+\DoxyCodeLine{00343\ \ \ \ \ \}}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00345\ \ \ \ \ finalResult.restrictedDrivingRoute.driving\ =\ first;}
+\DoxyCodeLine{00346\ \ \ \ \ finalResult.restrictedDrivingRoute.drivingTime\ =\ time;}
+\DoxyCodeLine{00347\ \}}
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00349\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00350\ vector<T>\ \mbox{\hyperlink{classfunctions_a2199b2fa5dd1509198643968b39b78f9}{functions<T>::getResVector}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *g,\ T\ dest,\ \textcolor{keywordtype}{int}\ \&time,\ \textcolor{keywordtype}{string}\ mode)\ \{}
+\DoxyCodeLine{00351\ \ \ \ \ \mbox{\hyperlink{classVertex}{Vertex<T>}}\ *temp1\ =\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(dest);}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \ \ \ \ vector<T>\ alter;}
+\DoxyCodeLine{00354\ }
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{comment}{//\ Traverse\ the\ path\ from\ destination\ to\ origin\ by\ following\ the\ predecessors.}}
+\DoxyCodeLine{00356\ \ \ \ \ \textcolor{keywordflow}{while}\ (temp1\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ alter.push\_back(temp1-\/>getInfo());}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Add\ the\ corresponding\ time\ to\ the\ total\ time.}}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (mode\ ==\ \textcolor{stringliteral}{"{}a"{}})\ time\ +=\ temp1-\/>getPath()\ ?\ temp1-\/>getPath()-\/>getDriving()\ :\ 0;}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ time\ +=\ temp1-\/>getPath()\ ?\ temp1-\/>getPath()-\/>getWalking()\ :\ 0;}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ temp1\ =\ temp1-\/>getPath()\ ?\ temp1-\/>getPath()-\/>getOrig()\ :\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00362\ \ \ \ \ \}}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00364\ \ \ \ \ \textcolor{comment}{//\ Reverse\ the\ path\ to\ get\ it\ from\ origin\ to\ destination.}}
+\DoxyCodeLine{00365\ \ \ \ \ reverse(alter.begin(),\ alter.end());}
+\DoxyCodeLine{00366\ \ \ \ \ \textcolor{keywordflow}{return}\ alter;}
+\DoxyCodeLine{00367\ \}}
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00369\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00370\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classfunctions_af9573c6967a76eb8ef5b2ae77626606b}{functions<T>::eco\_friendly}}(\mbox{\hyperlink{classGraph}{Graph<T>}}\ *g,\ \textcolor{keyword}{const}\ T\ \&origin,\ \textcolor{keyword}{const}\ T\ \&destination,\ \textcolor{keywordtype}{int}\ maxWalkingTime)\ \{}
+\DoxyCodeLine{00371\ \ \ \ \ \mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ result,\ alt1,\ alt2,\ temp;}
+\DoxyCodeLine{00372\ \ \ \ \ alt2.totalTime\ =\ alt1.totalTime\ =\ result.totalTime\ =\ numeric\_limits<int>::max();}
+\DoxyCodeLine{00373\ \ \ \ \ alt2.walkingTime\ =\ alt1.walkingTime\ =\ result.walkingTime\ =\ 0;}
+\DoxyCodeLine{00374\ \ \ \ \ vector<T>\ parking;}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{comment}{//\ Check\ if\ origin\ or\ destination\ are\ parking\ nodes.}}
+\DoxyCodeLine{00377\ \ \ \ \ \textcolor{keywordflow}{if}\ (g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(origin)-\/>getParking()\ ||\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(destination)-\/>getParking())\ \{}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Error:\ Origin\ and\ destination\ cannot\ be\ parking\ nodes."{}}\ <<\ endl;}
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00380\ \ \ \ \ \}}
+\DoxyCodeLine{00381\ }
+\DoxyCodeLine{00382\ \ \ \ \ \textcolor{comment}{//\ Check\ if\ origin\ and\ destination\ are\ adjacent\ nodes.}}
+\DoxyCodeLine{00383\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ i\ :\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(origin)-\/>getAdj())\ \{}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i-\/>getDest()\ ==\ g-\/>\mbox{\hyperlink{classGraph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(destination))\ \{}
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Error:\ Origin\ and\ destination\ cannot\ be\ adjacent\ nodes."{}}\ <<\ endl;}
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00388\ \ \ \ \ \}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ \ \ \ \ \textcolor{comment}{//\ Find\ all\ the\ parking\ nodes\ in\ the\ graph\ and\ add\ them\ to\ the\ vector.}}
+\DoxyCodeLine{00391\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ v\ :\ g-\/>\mbox{\hyperlink{classGraph_a41624b03fcb6bd29e4df574a1ec58541}{getVertexSet}}())\ \{}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (v-\/>getParking())\ \{}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \ \ \ \ parking.push\_back(v-\/>getInfo());}
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00395\ \ \ \ \ \}}
+\DoxyCodeLine{00396\ \ \ \ \ \textcolor{keywordflow}{if}\ (parking.empty())\ \{}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Error:\ No\ parking\ nodes\ available\ in\ the\ graph."{}}\ <<\ endl;}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00399\ \ \ \ \ \}}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \ \ \ \ \textcolor{comment}{//\ Calculate\ for\ each\ parking\ node\ the\ driving\ and\ walking\ time.}}
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ p\ :\ parking)\ \{}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ temp.parkingId\ =\ p;}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ temp.drivingTime\ =\ 0,\ temp.walkingTime\ =\ 0;}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Calculate\ the\ driving\ route\ from\ origin\ to\ parking.}}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ dijkstra(g,\ origin,\ p,\ \textcolor{stringliteral}{"{}a"{}});}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ temp.driving\ =\ getResVector(g,\ p,temp.drivingTime,\ \textcolor{stringliteral}{"{}a"{}});}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (temp.driving.empty())\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00411\ }
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Calculate\ the\ walking\ route\ from\ parking\ to\ destination.}}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ dijkstra(g,\ p,\ destination,\ \textcolor{stringliteral}{"{}b"{}});}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ temp.walking\ =\ getResVector(g,\ destination,temp.walkingTime,\ \textcolor{stringliteral}{"{}b"{}});}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ temp.totalTime\ =\ temp.drivingTime\ +\ temp.walkingTime;}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ walking\ time\ exceeds\ the\ maximum\ limit\ then\ look\ for\ alternatives.}}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (temp.walkingTime\ >\ maxWalkingTime)\ \{}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!temp.walking.empty())\ \{}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (compareEco(alt1,\ temp,\ maxWalkingTime))\ \{}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temp\ =\ alt2;}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ compareEco(alt2,\ temp,\ maxWalkingTime);}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00426\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00429\ }
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ compareEco(result,\ temp,\ maxWalkingTime);}
+\DoxyCodeLine{00431\ \ \ \ \ \}}
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00433\ \ \ \ \ finalResult.ecoRoute\ =\ result;}
+\DoxyCodeLine{00434\ \ \ \ \ finalResult.altEco1\ =\ alt1;}
+\DoxyCodeLine{00435\ \ \ \ \ finalResult.altEco2\ =\ alt2;}
+\DoxyCodeLine{00436\ \}}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00438\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00439\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classfunctions_ab9b7a16067e1225ad6d388083f0966c0}{functions<T>::compareEco}}(\mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ \&a,\ \mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ \&temp,\ \textcolor{keywordtype}{int}\ maxWalkTime)\ \{}
+\DoxyCodeLine{00440\ \ \ \ \ \textcolor{keywordflow}{if}\ (temp.totalTime\ <\ a.totalTime\ ||}
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ (temp.totalTime\ ==\ a.totalTime\ \&\&}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ ((temp.walkingTime\ >\ a.walkingTime\ \&\&\ temp.walkingTime\ <\ maxWalkTime)\ ||}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (temp.walkingTime\ <\ a.walkingTime\ \&\&\ temp.walkingTime\ >\ maxWalkTime)))\ ||}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ a.walkingTime\ ==\ 0)\ \{}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structrouteInfo}{routeInfo<T>}}\ b;}
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ b\ =\ a;}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ a\ =\ temp;}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ temp\ =\ b;}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00450\ \ \ \ \ \}}
+\DoxyCodeLine{00451\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00452\ \}}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00454\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00455\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classfunctions_a4fa7d8d24dd99d7cc5b22db50dda872e}{functions<T>::checkPath}}(vector<T>\ path,\ T\ origin)\ \{}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{keywordflow}{if}\ (*path.begin()\ !=\ origin)\ \{}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00458\ \ \ \ \ \}}
+\DoxyCodeLine{00459\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00460\ \}}
+\DoxyCodeLine{00461\ }
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//FUNCTIONS\_H}}
+
+\end{DoxyCode}

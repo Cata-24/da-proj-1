@@ -1,0 +1,247 @@
+\doxysection{Vertex\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classVertex}{}\label{classVertex}\index{Vertex$<$ T $>$@{Vertex$<$ T $>$}}
+
+
+A class representing a vertex in a graph.  
+
+
+
+
+{\ttfamily \#include $<$vertex.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classVertex_afcbdd4d4198b672356559cb8fa088408}{Vertex}} (\mbox{\hyperlink{classEdge}{T}} \mbox{\hyperlink{classEdge}{in}})
+\begin{DoxyCompactList}\small\item\em Constructor to initialize a vertex with given information. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classVertex_a5a6670b842354232bac4dad2f551d66e}{operator$<$}} (\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&\mbox{\hyperlink{classEdge}{vertex}}) \mbox{\hyperlink{classEdge}{const}}
+\begin{DoxyCompactList}\small\item\em Comparison operator. \end{DoxyCompactList}\item 
+\Hypertarget{classVertex_a48eae2f7af2362634adab02b7b2dbec6}\label{classVertex_a48eae2f7af2362634adab02b7b2dbec6} 
+\mbox{\hyperlink{classEdge}{T}} {\bfseries get\+Info} () \mbox{\hyperlink{classEdge}{const}}
+\item 
+\Hypertarget{classVertex_a0010a7d0b7db1bb81dd2ebb1ffae650a}\label{classVertex_a0010a7d0b7db1bb81dd2ebb1ffae650a} 
+std\+::vector$<$ \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} $>$ {\bfseries get\+Adj} () \mbox{\hyperlink{classEdge}{const}}
+\item 
+\Hypertarget{classVertex_a8a0e06cbe555340b701a19963ee2ecad}\label{classVertex_a8a0e06cbe555340b701a19963ee2ecad} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries is\+Ignored} () \mbox{\hyperlink{classEdge}{const}}
+\item 
+\Hypertarget{classVertex_a01e90e3cdb2ee11dd3b1d593c8207382}\label{classVertex_a01e90e3cdb2ee11dd3b1d593c8207382} 
+\mbox{\hyperlink{classEdge}{double}} {\bfseries get\+Dist} () \mbox{\hyperlink{classEdge}{const}}
+\item 
+\Hypertarget{classVertex_a15e4ff95fba2bb5970a6551137ceb950}\label{classVertex_a15e4ff95fba2bb5970a6551137ceb950} 
+\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} {\bfseries get\+Path} () \mbox{\hyperlink{classEdge}{const}}
+\item 
+\Hypertarget{classVertex_a5c3587b2ca631962be9b09ed135aa2b7}\label{classVertex_a5c3587b2ca631962be9b09ed135aa2b7} 
+\mbox{\hyperlink{classEdge}{void}} {\bfseries set\+Ignored} (\mbox{\hyperlink{classEdge}{bool}} ignored)
+\item 
+\Hypertarget{classVertex_a060fbea0c3738cc3e09d84ad8c431b34}\label{classVertex_a060fbea0c3738cc3e09d84ad8c431b34} 
+\mbox{\hyperlink{classEdge}{void}} {\bfseries set\+Dist} (\mbox{\hyperlink{classEdge}{double}} dist)
+\item 
+\Hypertarget{classVertex_a5ebf4b550ec94b89a8f80df1a53cc97d}\label{classVertex_a5ebf4b550ec94b89a8f80df1a53cc97d} 
+\mbox{\hyperlink{classEdge}{void}} {\bfseries set\+Path} (\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}path)
+\item 
+\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classVertex_a995c8fe19e41dbc9f4ed55f7bf78c89e}{add\+Edge}} (\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{classEdge}{int}} driving, \mbox{\hyperlink{classEdge}{int}} walking)
+\begin{DoxyCompactList}\small\item\em Adds an outgoing edge from this vertex to a destination vertex. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classVertex_ac1f1dd0a8e1019a242f1120d6559c754}{remove\+Edge}} (\mbox{\hyperlink{classEdge}{T}} \mbox{\hyperlink{classEdge}{in}})
+\begin{DoxyCompactList}\small\item\em Removes an outgoing edge that goes to the destination vertex. \end{DoxyCompactList}\item 
+\Hypertarget{classVertex_a414ce58fdf35ee5200a82912f3865506}\label{classVertex_a414ce58fdf35ee5200a82912f3865506} 
+\mbox{\hyperlink{classEdge}{void}} {\bfseries remove\+Outgoing\+Edges} ()
+\begin{DoxyCompactList}\small\item\em Removes an outgoing edge. \end{DoxyCompactList}\item 
+\Hypertarget{classVertex_a7095970436a0476eb518786d1948c618}\label{classVertex_a7095970436a0476eb518786d1948c618} 
+\mbox{\hyperlink{classEdge}{void}} {\bfseries set\+Parking} (\mbox{\hyperlink{classEdge}{bool}} parking)
+\item 
+\Hypertarget{classVertex_aa339f413b4a50dc13052f3d6e600e547}\label{classVertex_aa339f413b4a50dc13052f3d6e600e547} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries get\+Parking} () \mbox{\hyperlink{classEdge}{const}}
+\item 
+\Hypertarget{classVertex_a7094b9242aa5c7923b32447fd62ad347}\label{classVertex_a7094b9242aa5c7923b32447fd62ad347} 
+\mbox{\hyperlink{classEdge}{void}} {\bfseries set\+Code} (\mbox{\hyperlink{classEdge}{string}} code)
+\item 
+\Hypertarget{classVertex_a708ac7d781e0d3f622fe878e08ff870f}\label{classVertex_a708ac7d781e0d3f622fe878e08ff870f} 
+\mbox{\hyperlink{classEdge}{string}} {\bfseries get\+Code} () \mbox{\hyperlink{classEdge}{const}}
+\item 
+\Hypertarget{classVertex_aff94a34c986d4570328c41e2f901e223}\label{classVertex_aff94a34c986d4570328c41e2f901e223} 
+\mbox{\hyperlink{classEdge}{void}} {\bfseries set\+Location} (\mbox{\hyperlink{classEdge}{string}} location)
+\item 
+\Hypertarget{classVertex_aade3976f58941394a8ecc281fbf0f7dd}\label{classVertex_aade3976f58941394a8ecc281fbf0f7dd} 
+\mbox{\hyperlink{classEdge}{string}} {\bfseries get\+Location} () \mbox{\hyperlink{classEdge}{const}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classVertex_a622503fe44ef12d5c39bd1043d47865c}{delete\+Edge}} (\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classEdge}{edge}})
+\begin{DoxyCompactList}\small\item\em Deletes the specified edge from the vertex\textquotesingle{}s adjacency list and its incoming list in the destination vertex. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classVertex_a415d7811eef6cdd992f0dca1f35a49cd}\label{classVertex_a415d7811eef6cdd992f0dca1f35a49cd} 
+\mbox{\hyperlink{classEdge}{T}} {\bfseries info}
+\item 
+\Hypertarget{classVertex_adb48310bebc687c86e90d2a20215642f}\label{classVertex_adb48310bebc687c86e90d2a20215642f} 
+std\+::vector$<$ \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} $>$ {\bfseries adj}
+\item 
+\Hypertarget{classVertex_a6c16c00ed1ff230a0d73b4ad7bf0aca4}\label{classVertex_a6c16c00ed1ff230a0d73b4ad7bf0aca4} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries parking} = \mbox{\hyperlink{classEdge}{false}}
+\item 
+\Hypertarget{classVertex_aff898c435bccced849fcbb2ae48abab5}\label{classVertex_aff898c435bccced849fcbb2ae48abab5} 
+\mbox{\hyperlink{classEdge}{string}} {\bfseries location} = "{}"{}
+\item 
+\Hypertarget{classVertex_a34ea681d8f3fe414c93c7264fbb67876}\label{classVertex_a34ea681d8f3fe414c93c7264fbb67876} 
+\mbox{\hyperlink{classEdge}{string}} {\bfseries code} = "{}"{}
+\item 
+\Hypertarget{classVertex_a6427faa1125b4a52525cbe3a92e4d93d}\label{classVertex_a6427faa1125b4a52525cbe3a92e4d93d} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries ignored} = \mbox{\hyperlink{classEdge}{false}}
+\item 
+\Hypertarget{classVertex_a187a2fe4ff50261cf3c15b8cda7dfc56}\label{classVertex_a187a2fe4ff50261cf3c15b8cda7dfc56} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries visited} = \mbox{\hyperlink{classEdge}{false}}
+\item 
+\Hypertarget{classVertex_ae575d4b9a6b1ada3f9626c458c060f54}\label{classVertex_ae575d4b9a6b1ada3f9626c458c060f54} 
+\mbox{\hyperlink{classEdge}{bool}} {\bfseries processing} = \mbox{\hyperlink{classEdge}{false}}
+\item 
+\Hypertarget{classVertex_a35d937c418952520cfa26b098e86b755}\label{classVertex_a35d937c418952520cfa26b098e86b755} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries low} = -\/1
+\item 
+\Hypertarget{classVertex_aeb941bcd51ef71c6101e02eaed1cae12}\label{classVertex_aeb941bcd51ef71c6101e02eaed1cae12} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries num} = -\/1
+\item 
+\Hypertarget{classVertex_af5db7e2f035a38dcc7c6e1b03117b06a}\label{classVertex_af5db7e2f035a38dcc7c6e1b03117b06a} 
+\mbox{\hyperlink{classEdge}{unsigned}} \mbox{\hyperlink{classEdge}{int}} {\bfseries indegree}
+\item 
+\Hypertarget{classVertex_a08a2b813e77f97aa8b6c1d252e5417f7}\label{classVertex_a08a2b813e77f97aa8b6c1d252e5417f7} 
+\mbox{\hyperlink{classEdge}{double}} {\bfseries dist} = 0
+\item 
+\Hypertarget{classVertex_abfc6d8f64308c47901c72d5ebceda80e}\label{classVertex_abfc6d8f64308c47901c72d5ebceda80e} 
+\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} {\bfseries path} = \mbox{\hyperlink{classEdge}{nullptr}}
+\item 
+\Hypertarget{classVertex_a004d1b624d1cd1a7afe49295682e2899}\label{classVertex_a004d1b624d1cd1a7afe49295682e2899} 
+std\+::vector$<$ \mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} $>$ {\bfseries incoming}
+\item 
+\Hypertarget{classVertex_a721ab622207a73c5fae7b9abad6c07cc}\label{classVertex_a721ab622207a73c5fae7b9abad6c07cc} 
+\mbox{\hyperlink{classEdge}{int}} {\bfseries queue\+Index} = 0
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classVertex_a6e8dd99e4d0d0f5083b2fb64743a8953}\label{classVertex_a6e8dd99e4d0d0f5083b2fb64743a8953} 
+\mbox{\hyperlink{classEdge}{class}} {\bfseries Mutable\+Priority\+Queue$<$ Vertex $>$}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}}$>$\newline
+class Vertex$<$ T $>$}
+A class representing a vertex in a graph. 
+
+This class encapsulates the properties of a vertex, including its data, and more auxiliary information like its visited status, degree, and incoming edges. It also provides methods for adding/removing edges and setting various vertex properties.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & The type of information stored in the vertex. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classVertex_afcbdd4d4198b672356559cb8fa088408}\label{classVertex_afcbdd4d4198b672356559cb8fa088408} 
+\index{Vertex$<$ T $>$@{Vertex$<$ T $>$}!Vertex@{Vertex}}
+\index{Vertex@{Vertex}!Vertex$<$ T $>$@{Vertex$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Vertex()}{Vertex()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\mbox{\hyperlink{classVertex}{\+::\+Vertex}} (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{T}}}]{in }\end{DoxyParamCaption})}
+
+
+
+Constructor to initialize a vertex with given information. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The information to be stored in the vertex. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classVertex_a995c8fe19e41dbc9f4ed55f7bf78c89e}\label{classVertex_a995c8fe19e41dbc9f4ed55f7bf78c89e} 
+\index{Vertex$<$ T $>$@{Vertex$<$ T $>$}!addEdge@{addEdge}}
+\index{addEdge@{addEdge}!Vertex$<$ T $>$@{Vertex$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addEdge()}{addEdge()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::add\+Edge (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{d,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{driving,  }\item[{\mbox{\hyperlink{classEdge}{int}}}]{walking }\end{DoxyParamCaption})}
+
+
+
+Adds an outgoing edge from this vertex to a destination vertex. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em d} & The destination vertex. \\
+\hline
+{\em driving} & The driving weight of the edge. \\
+\hline
+{\em walking} & The walking weight of the edge. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the newly created edge. 
+\end{DoxyReturn}
+\Hypertarget{classVertex_a622503fe44ef12d5c39bd1043d47865c}\label{classVertex_a622503fe44ef12d5c39bd1043d47865c} 
+\index{Vertex$<$ T $>$@{Vertex$<$ T $>$}!deleteEdge@{deleteEdge}}
+\index{deleteEdge@{deleteEdge}!Vertex$<$ T $>$@{Vertex$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{deleteEdge()}{deleteEdge()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{void}} \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::delete\+Edge (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{Edge}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{edge }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Deletes the specified edge from the vertex\textquotesingle{}s adjacency list and its incoming list in the destination vertex. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em edge} & The edge that is going to be deleted. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classVertex_a5a6670b842354232bac4dad2f551d66e}\label{classVertex_a5a6670b842354232bac4dad2f551d66e} 
+\index{Vertex$<$ T $>$@{Vertex$<$ T $>$}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!Vertex$<$ T $>$@{Vertex$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\mbox{\hyperlink{classEdge}{\+::operator}}$<$ (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$ \&}]{vertex }\end{DoxyParamCaption}) const}
+
+
+
+Comparison operator. 
+
+Compares two vertices based on their distance values.
+
+
+\begin{DoxyParams}{Parameters}
+{\em vertex} & The other vertex to compare with. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the current vertex\textquotesingle{}s distance is smaller than the provided vertex\textquotesingle{}s distance. 
+\end{DoxyReturn}
+\Hypertarget{classVertex_ac1f1dd0a8e1019a242f1120d6559c754}\label{classVertex_ac1f1dd0a8e1019a242f1120d6559c754} 
+\index{Vertex$<$ T $>$@{Vertex$<$ T $>$}!removeEdge@{removeEdge}}
+\index{removeEdge@{removeEdge}!Vertex$<$ T $>$@{Vertex$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeEdge()}{removeEdge()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classEdge}{class}} \mbox{\hyperlink{classEdge}{T}} $>$ \\
+\mbox{\hyperlink{classEdge}{bool}} \mbox{\hyperlink{classVertex}{Vertex}}$<$ \mbox{\hyperlink{classEdge}{T}} $>$\+::remove\+Edge (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEdge}{T}}}]{in }\end{DoxyParamCaption})}
+
+
+
+Removes an outgoing edge that goes to the destination vertex. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The information of the destination vertex. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the edge was successfully removed, otherwise false. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/\+Model/edge.\+h\item 
+/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/\+Model/vertex.\+h\end{DoxyCompactItemize}

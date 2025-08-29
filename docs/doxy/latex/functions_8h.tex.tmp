@@ -1,0 +1,27 @@
+\doxysection{/home/vasco/\+Vasco/facul/\+DA/da-\/proj1/functions.h File Reference}
+\hypertarget{functions_8h}{}\label{functions_8h}\index{/home/vasco/Vasco/facul/DA/da-\/proj1/functions.h@{/home/vasco/Vasco/facul/DA/da-\/proj1/functions.h}}
+{\ttfamily \#include "{}./\+Model/graph.\+h"{}}\newline
+{\ttfamily \#include "{}./\+Model/vertex.\+h"{}}\newline
+{\ttfamily \#include "{}./\+Model/edge.\+h"{}}\newline
+{\ttfamily \#include "{}./\+Model/\+Mutable\+Priority\+Queue.\+h"{}}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include "{}Model/structs.\+h"{}}\newline
+Include dependency graph for functions.\+h\+:
+% FIG 0
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classfunctions}{functions$<$ T $>$}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVersion}{Version}
+\doxylink{classEdge_a5263d3883fe8a56539e371f79ff09efb}{0.\+1} 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025-\/03-\/27
+\end{DoxyDate}
+\begin{DoxyCopyright}{Copyright}
+Copyright (c) 2025 
+\end{DoxyCopyright}
