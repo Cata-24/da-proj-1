@@ -1,6 +1,6 @@
 # Route Planning System
 
-A graph-based route planning engine developed in C++20 for computing optimal single-modal and multi-modal travel routes across urban networks. The system supports shortest path calculations, alternative route discovery, dynamic topological constraints (node/segment exclusions and mandatory waypoints), and multi-modal eco-friendly routing (combining driving with pedestrian transit via parking facilities).
+A graph-based route planning engine developed in C++ for computing optimal single-modal and multi-modal travel routes across urban networks. The system supports shortest path calculations, alternative route discovery, dynamic topological constraints (node/segment exclusions and mandatory waypoints), and multi-modal eco-friendly routing (combining driving with pedestrian transit via parking facilities).
 
 Developed as part of the Algorithm Design course (*Desenho de Algoritmos*) at the Faculty of Engineering of the University of Porto (FEUP).
 
